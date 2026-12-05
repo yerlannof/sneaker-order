@@ -16,7 +16,7 @@ details{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#333;fon
 .find{width:100%;min-height:48px;margin:4px 0 10px;padding:0 14px;border:0;border-radius:12px;background:#333;font-size:16px}.find::placeholder{color:#8c8c8c}
 .msg{margin:10px 0;padding:12px 14px;border-radius:12px;background:#4a2323;color:#ffb4b4;font-size:14px;font-weight:600}
 .card{margin:0 0 12px;padding:14px;border-radius:16px;background:#333;border-left:8px solid #555}
-.card.ok{border-left-color:#c0ff00}.card.warn{border-left-color:#ff6b5e}.card.wait{border-left-color:#ffc94a}
+.card.ok{border-left-color:#c0ff00}.card.rec{border-left-color:#8fa0bd}.card.warn{border-left-color:#ff6b5e}.card.wait{border-left-color:#ffc94a}
 .top{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
 .top img,.top .noimg{width:96px;height:96px;border-radius:12px;object-fit:cover;background:#fff}.top .noimg{background:#4a4a4a;display:flex;align-items:center;justify-content:center;color:#a8a8a8;font-size:12px;text-align:center;padding:6px}
 .art{font-size:26px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -25,7 +25,7 @@ details{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#333;fon
 .sizes{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:#a8a8a8;align-items:center}.sizes span{padding:3px 9px;border-radius:8px;background:#444;color:#fff;font-variant-numeric:tabular-nums}
 .sizes p{flex-basis:100%;margin:0}.sizes span b{font-weight:800}.sizes span.zero{color:#a8a8a8}.sizes span.bad{background:#4a2323;color:#ffb4b4}.sizes span.plus{background:#4a3b12;color:#ffd978}
 .st{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:600}.st b{display:block;font-size:17px}
-.st.ok{background:#2c3a12;color:#d8ff66}.st.warn{background:#4a2323;color:#ffb4b4}.st.wait{background:#4a3b12;color:#ffd978}
+.st.ok{background:#2c3a12;color:#d8ff66}.st.rec{background:#343b49;color:#cfd8ea}.st.warn{background:#4a2323;color:#ffb4b4}.st.wait{background:#4a3b12;color:#ffd978}
 .chat{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:#ddd}.chat li{padding:2px 0}.chat time{color:#a8a8a8;font-variant-numeric:tabular-nums;margin-right:6px}
 .ph{display:flex;gap:8px;overflow-x:auto;margin:10px -14px 0;padding:0 14px 4px}.ph a{flex:none}.ph img{height:150px;border-radius:10px;display:block;background:#444}
 .empty{padding:28px 4px;color:#a8a8a8;text-align:center}
@@ -49,7 +49,7 @@ const CONFIG={"url":"https://pfnmrjbnvczymflvuvsc.supabase.co","key":"eyJhbGciOi
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let S = {}, updated = '', ready = false, problem = '', tab = ['first', 'rest', 'ask', 'done'].includes(new URLSearchParams(location.search).get('tab')) ? new URLSearchParams(location.search).get('tab') : 'first';
   const TABS = [['first', 'Сначала эти'], ['rest', 'Остальные'], ['ask', 'Вопросы'], ['done', 'Пройдены']];
-  const HEAD = {ok: 'Сошлось', warn: 'Не сходится', wait: 'Проверяем'};
+  const HEAD = {ok: 'Сошлось', warn: 'Не сходится', wait: 'Проверяем', rec: 'Записано'};
   async function refresh() {
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
     try {
@@ -79,7 +79,7 @@ const CONFIG={"url":"https://pfnmrjbnvczymflvuvsc.supabase.co","key":"eyJhbGciOi
     const items = PACKAGE.items, n = items.filter(started).length, q = $('find').value.trim();
     $('left').innerHTML = ready ? `Осталось <b>${items.length - n}</b> из ${items.length}` : 'Загружаю…';
     $('bar').max = items.length; $('bar').value = n;
-    const ask = i => S[i.art] && S[i.art].s !== 'ok';
+    const ask = i => S[i.art] && (S[i.art].s === 'warn' || S[i.art].s === 'wait');
     const sets = {first: items.filter(i => !started(i) && i.first), rest: items.filter(i => !started(i) && !i.first), ask: items.filter(ask),
       done: items.filter(started).sort((a, b) => (S[b.art].at || '').localeCompare(S[a.art].at || ''))};
     $('tabs').innerHTML = TABS.map(([id, label]) => `<button class="${tab === id ? 'on' : ''}" data-tab="${id}" aria-pressed="${tab === id}">${label}<small>${sets[id].length}</small></button>`).join('');
