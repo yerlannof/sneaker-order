@@ -68,7 +68,7 @@ const CONFIG={"url":"https://pfnmrjbnvczymflvuvsc.supabase.co","key":"eyJhbGciOi
     const img = i.photo ? `<img alt="" loading="lazy" src="data:image/jpeg;base64,${i.photo}">` : '<div class="noimg">нет фото</div>';
     let body = `<div class="sizes"><p>Какие размеры есть по учёту. Сколько пар каждого, считаете сами:</p>${i.sizes.map(s => `<span>${esc(s)}</span>`).join('')}</div>`;
     if (m) {
-      if (m.sz?.length) body = `<div class="sizes"><p>В скане по размерам, пар:</p>${m.sz.map(z => `<span class="${z[2] < 0 ? 'bad' : z[2] > 0 ? 'plus' : z[1] ? '' : 'zero'}">${esc(z[0])} <b>×${z[1]}</b>${z[2] < 0 ? ', не хватает ' + (-z[2]) : z[2] > 0 ? ', лишних ' + z[2] : ''}</span>`).join('')}</div>`;
+      if (m.sz?.length) body = `<div class="sizes"><p>В скане по размерам, пар:</p>${m.sz.map(z => `<span class="${z[2] < 0 ? 'bad' : z[2] > 0 ? 'plus' : z[1] ? '' : 'zero'}">${esc(z[0])} <b>×${z[1]}</b>${z[2] < 0 ? ', не хватает ' + (-z[2]) : z[2] === 1 ? ', лишняя 1' : z[2] > 1 ? ', лишних ' + z[2] : ''}</span>`).join('')}</div>`;
       body += `<div class="st ${esc(m.s)}"><b>${HEAD[m.s] || ''}</b>${esc(m.t || '')}</div>`;
       if (m.chat?.length) body += '<ul class="chat">' + m.chat.map(c => `<li><time>${esc(c[0])}</time>${esc(c[1])}</li>`).join('') + '</ul>';
       if (m.ph?.length) body += '<div class="ph">' + m.ph.map(p => `<a href="${CONFIG.photos}${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" alt="Фото из чата" src="${CONFIG.photos}${esc(p)}" onerror="this.parentNode.style.display='none'"></a>`).join('') + '</div>';
