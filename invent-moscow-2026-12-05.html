@@ -23,6 +23,7 @@ details{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#333;fon
 .name{margin-top:4px;font-size:15px}
 .next{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:6px;background:#c0ff00;color:#1d1d1d;font-size:12px;font-weight:700}
 .sizes{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:#a8a8a8;align-items:center}.sizes span{padding:3px 9px;border-radius:8px;background:#444;color:#fff;font-variant-numeric:tabular-nums}
+.sizes p{flex-basis:100%;margin:0}.sizes span b{font-weight:800}.sizes span.zero{color:#a8a8a8}.sizes span.bad{background:#4a2323;color:#ffb4b4}.sizes span.plus{background:#4a3b12;color:#ffd978}
 .st{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:600}.st b{display:block;font-size:17px}
 .st.ok{background:#2c3a12;color:#d8ff66}.st.warn{background:#4a2323;color:#ffb4b4}.st.wait{background:#4a3b12;color:#ffd978}
 .chat{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:#ddd}.chat li{padding:2px 0}.chat time{color:#a8a8a8;font-variant-numeric:tabular-nums;margin-right:6px}
@@ -65,8 +66,9 @@ const CONFIG={"url":"https://pfnmrjbnvczymflvuvsc.supabase.co","key":"eyJhbGciOi
   function card(i, isNext) {
     const m = S[i.art];
     const img = i.photo ? `<img alt="" loading="lazy" src="data:image/jpeg;base64,${i.photo}">` : '<div class="noimg">нет фото</div>';
-    let body = `<div class="sizes">Размеры по учёту: ${i.sizes.map(s => `<span>${esc(s)}</span>`).join('')}</div>`;
+    let body = `<div class="sizes"><p>Какие размеры есть по учёту. Сколько пар каждого, считаете сами:</p>${i.sizes.map(s => `<span>${esc(s)}</span>`).join('')}</div>`;
     if (m) {
+      if (m.sz?.length) body = `<div class="sizes"><p>В скане по размерам, пар:</p>${m.sz.map(z => `<span class="${z[2] < 0 ? 'bad' : z[2] > 0 ? 'plus' : z[1] ? '' : 'zero'}">${esc(z[0])} <b>×${z[1]}</b>${z[2] < 0 ? ', не хватает ' + (-z[2]) : z[2] > 0 ? ', лишних ' + z[2] : ''}</span>`).join('')}</div>`;
       body += `<div class="st ${esc(m.s)}"><b>${HEAD[m.s] || ''}</b>${esc(m.t || '')}</div>`;
       if (m.chat?.length) body += '<ul class="chat">' + m.chat.map(c => `<li><time>${esc(c[0])}</time>${esc(c[1])}</li>`).join('') + '</ul>';
       if (m.ph?.length) body += '<div class="ph">' + m.ph.map(p => `<a href="${CONFIG.photos}${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" alt="Фото из чата" src="${CONFIG.photos}${esc(p)}" onerror="this.parentNode.style.display='none'"></a>`).join('') + '</div>';
