@@ -304,7 +304,8 @@ dialog p{margin:8px 0 0;font-size:14px;text-align:center}
     if (i.verdict === 'declined') t.push(['', '30.11 не отмечено']);
     if (i.verdict === 'again') t.push(['bad', '30.11 не отмечено, предлагаю снова']);
     if (i.verdict === 'later' || i.verdict === 'spring') t.push(['cold', 'незима: в конце февраля']);
-    if (i.rec && !['deeper', 'drop'].includes(i.verdict)) t.push(['warn', 'предлагаю −' + i.rec + '%']);
+    if (['deeper', 'drop', 'later', 'spring'].includes(i.verdict)) {}
+    else if (i.rec) t.push(['warn', 'предлагаю −' + i.rec + '%']);
     else if (i.tab === 'hot') t.push(['good', 'продаётся']);
     else if (i.fresh) t.push(['cold', 'свежий приход']);
     else if (i.tab === 'wait') t.push(['good', 'ждать сезона']);
