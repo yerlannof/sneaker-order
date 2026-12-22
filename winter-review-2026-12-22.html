@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Зимняя обувь: скидки со 2 января</title>
+<style>
+/* Телефон в первую очередь: липкая шапка (статус сохранения, вкладки), ниже карточки «фото — факты — почему — кнопки скидки». Без внешних шрифтов и скриптов. */
+:root{--bg:#F3F5F6;--surface:#FFFFFF;--sunk:#E9EDF0;--ink:#16212B;--muted:#5A6874;--line:#D8DFE4;--accent:#0B6B6B;--accent-soft:#DCEDED;
+--good:#1B7A4B;--good-soft:#DFF1E7;--warn:#A86200;--warn-soft:#FBEBCF;--bad:#B03327;--bad-soft:#F8E0DC;--cold:#2A5FB0;--cold-soft:#DEE8F8;--bar:#9FB4C0;--bar-hi:#0B6B6B;
+--text:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#10171D;--surface:#182129;--sunk:#202B34;--ink:#E7EDF1;--muted:#97A5B0;--line:#2C3944;--accent:#4FC2BE;--accent-soft:#17383A;
+--good:#5CC98F;--good-soft:#173527;--warn:#E5A84A;--warn-soft:#3A2C12;--bad:#F0867A;--bad-soft:#3D1D19;--cold:#7FB0F5;--cold-soft:#1B2C47;--bar:#4A5D6A;--bar-hi:#4FC2BE;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.45;padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+b,.n{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+.in{max-width:860px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1{font-size:20px;line-height:1.15;margin:0;font-weight:750}
+#sync{font-size:12.5px;color:var(--good);text-align:right;flex:0 0 auto}
+#sync.error{color:var(--bad)}
+#retry{font:inherit;font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+#picked{font-size:13px;color:var(--muted);margin:3px 0 8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:inherit;font-size:14.5px;font-weight:600;white-space:nowrap;padding:9px 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab span{font-weight:500;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:12px max(14px,env(safe-area-inset-right,0px)) 80px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px}
+.note{background:var(--accent-soft);border-radius:12px;padding:11px 13px;font-size:14px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bulk button{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.bulk span{font-size:13px;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.card.done{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ph{padding:0;border:0;background:#fff;border-radius:10px;width:112px;height:112px;overflow:hidden;cursor:zoom-in;display:block}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.none{background:var(--sunk);cursor:default}
+.t{font-weight:650;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+.a{color:var(--muted);font-size:12.5px;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.a a{color:var(--accent);text-decoration:none;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.cold{background:var(--cold-soft);color:var(--cold)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.facts div{min-width:0}
+.facts b{color:var(--ink);font-weight:600}
+.chart{grid-column:1/-1}
+.chart .cap{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:58px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bar i{display:block;width:100%;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px}
+.bar.sp i{background:var(--bar-hi)}
+.bar em{font-style:normal;font-size:10.5px;color:var(--ink);line-height:1.2}
+.bar{position:relative}.bar s{position:absolute;top:-4px;bottom:0;width:2px;margin-left:-1px;background:var(--warn);text-decoration:none}
+.arr{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:10.5px;color:var(--warn);font-weight:700;min-height:14px;position:relative}.arr span{position:relative;height:14px}.arr b{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.chart .cap s{display:inline-block;width:2px;height:11px;background:var(--warn);vertical-align:-1px;margin:0 3px}
+.mon{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:10.5px;color:var(--muted);text-align:center}
+.why{grid-column:1/-1;font-size:13.5px;background:var(--sunk);border-radius:10px;padding:8px 10px}
+.why b{color:var(--ink)}
+.why ul{margin:4px 0 0;padding-left:18px}
+.pick{grid-column:1/-1;border-top:1px solid var(--line);margin:2px -10px -10px;padding:10px 12px 12px;border-radius:0 0 13px 13px}
+.card.done .pick{background:var(--accent-soft)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{font:inherit;font-size:14px;font-weight:600;min-width:52px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;position:relative}
+.step.rec{border:2px dashed var(--accent)}
+.step[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.low{color:var(--bad)}
+.step[aria-pressed="true"].low{background:var(--bad);border-color:var(--bad);color:#fff}
+.step:disabled{opacity:.5;cursor:default}
+.result{font-size:13.5px;margin-top:7px;color:var(--muted)}
+.result b{color:var(--ink)}
+.result .bad{color:var(--bad);font-weight:600}
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum h2{font-size:16px;margin:6px 0 0}
+.pts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.kpi b{display:block;font-size:19px;line-height:1.2}.kpi span{font-size:12.5px;color:var(--muted)}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.grp .gt{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--ink);font-weight:650;font-size:15px}
+.grp .gt span{font-weight:600;font-size:13px;white-space:nowrap}
+.grp b{color:var(--ink);font-weight:600}
+.grp .ln{margin-top:4px}
+.meter{height:7px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-top:7px;display:flex}
+.meter i{display:block;height:100%}.meter .d{background:var(--warn)}.meter .r{background:var(--bad)}
+.wk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wk .cap{font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.wk .bars{grid-template-columns:repeat(12,1fr);height:46px}
+.wk .mon{grid-template-columns:repeat(12,1fr)}
+.legend{font-size:12.5px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 10px}
+.only{margin-top:5px;font-size:14px;font-weight:650;color:var(--cold)}
+.tbl{display:grid;gap:3px 10px;font-size:13.5px;color:var(--muted);align-items:baseline}
+.tbl b{color:var(--ink);font-weight:600}.tbl .h{font-size:12px}.tbl .r{text-align:right}
+.tbl.c4{grid-template-columns:minmax(46px,auto) repeat(3,minmax(0,1fr))}
+.tbl.c5{grid-template-columns:minmax(64px,auto) repeat(4,minmax(0,1fr))}
+.tbl .hot{color:var(--bad);font-weight:600}.tbl .cool{color:var(--good);font-weight:600}
+#empty{color:var(--muted);text-align:center;padding:30px 0}
+dialog{border:0;border-radius:16px;padding:14px;max-width:min(92vw,520px);background:#fff;color:#15202A}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{width:100%;display:block;border-radius:10px}
+dialog p{margin:8px 0 0;font-size:14px;text-align:center}
+#close-photo{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(21,32,42,.75);color:#fff;font-size:16px;cursor:pointer}
+.foot{color:var(--muted);font-size:12.5px;padding-top:8px}
+@media (max-width:420px){.card{grid-template-columns:92px minmax(0,1fr)}.ph{width:92px;height:92px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.g3 svg{display:block;width:100%;height:240px;margin-top:6px}.g3 text{font-size:12px;fill:var(--ink)}
+.head h1{flex:1 1 auto}
+</style></head>
+<body>
+<div class="top"><div class="in">
+  <div class="head"><h1>Зимняя обувь: скидки со 2 января</h1><span id="sync" role="status">Загружаем выбор…</span></div>
+  <button id="retry" hidden>Повторить</button>
+  <p id="picked"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></div>
+<main>
+  <div class="sum" id="summary" hidden></div>
+  <div class="note" id="note"></div>
+  <div class="chips" id="filters"></div>
+  <div class="bulk" id="bulk"><button id="accept">Согласиться с предложением на показанных</button><span id="shown"></span></div>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+  <p id="empty" hidden>По этому фильтру моделей нет.</p>
+  <p class="foot" id="foot"></p>
+</main>
+<dialog id="photo-dialog"><button id="close-photo" aria-label="Закрыть фото">✕</button><img id="large-photo" alt=""><p id="photo-label"></p></dialog>
+<script>const PACKAGE={"items":[{"id":"wfc01633811","a":"202632","n":"Nike Air Force 1 Mid Winter Black K","tab":"now","q":57,"st":{"m":23,"c":21,"a":13,"w":0},"sizes":"36×2 37×7 38×4 39×9 40×10 41×6 42×3 43×4 44×7 45×3 46×2","p7":11,"p14":18,"p30":36,"g30":5,"s30":{"m":25,"c":5,"a":6},"mon":[2,1,0,0,0,0,0,0,0,3,29,31],"last":"2026-12-08","last_qty":16,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":true,"ph":"202632"},{"id":"w40a00ce996","a":"202972","n":"Nike Dunk Low Grey Fog Womens (B) Fur","tab":"now","q":31,"st":{"m":10,"c":5,"a":16,"w":0},"sizes":"36×8 37×3 40×1 41×6 42×2 44×5 45×6","p7":5,"p14":8,"p30":23,"g30":8,"s30":{"m":14,"c":5,"a":4},"mon":[0,0,0,0,0,0,0,0,0,9,17,15],"last":"2026-09-17","last_qty":48,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":true,"ph":"202972"},{"id":"w9c4108dba6","a":"203090","n":"Nike Air Force 1 Low White (A) Fur","tab":"now","q":31,"st":{"m":11,"c":14,"a":6,"w":0},"sizes":"36×3 37×4 38×3 39×3 40×11 41×2 42×2 43×1 44×2","p7":5,"p14":15,"p30":28,"g30":1,"s30":{"m":18,"c":4,"a":6},"mon":[0,0,0,0,0,0,0,0,0,0,5,23],"last":"2026-12-08","last_qty":12,"now":27900,"reg":27900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":true,"ph":"203090"},{"id":"w707402aa3d","a":"202969","n":"Nike Air Force 1 Low Black Fur","tab":"now","q":28,"st":{"m":3,"c":3,"a":22,"w":0},"sizes":"36×4 37×2 38×3 40×5 41×4 42×1 43×2 44×3 45×4","p7":1,"p14":4,"p30":22,"g30":5,"s30":{"m":9,"c":6,"a":7},"mon":[0,0,0,0,0,0,0,0,0,15,23,11],"last":"2026-10-16","last_qty":36,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":false,"ph":"202969"},{"id":"wbbfa8a2440","a":"202514","n":"Nike SB Dunk High \"Pigeon\" – Grey/Orange FUR","tab":"now","q":27,"st":{"m":12,"c":6,"a":9,"w":0},"sizes":"36×3 37×2 39×2 40×5 41×5 42×2 44×5 45×3","p7":4,"p14":9,"p30":36,"g30":6,"s30":{"m":16,"c":9,"a":11},"mon":[0,0,0,0,0,0,0,0,0,10,29,26],"last":"2026-11-19","last_qty":30,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":true,"ph":"202514"},{"id":"w19f003ff73","a":"202966","n":"Nike Air Force 1 Low White Fur","tab":"now","q":26,"st":{"m":7,"c":2,"a":17,"w":0},"sizes":"36×1 39×2 40×6 41×6 43×1 44×5 45×5","p7":3,"p14":10,"p30":21,"g30":4,"s30":{"m":7,"c":0,"a":14},"mon":[0,0,0,0,0,0,0,0,2,11,22,17],"last":"2026-10-16","last_qty":36,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":true,"ph":"202966"},{"id":"w520157bdab","a":"202519","n":"Nike Dunk High FUR – White/Grey Contrast","tab":"now","q":22,"st":{"m":9,"c":5,"a":8,"w":0},"sizes":"36×5 37×1 38×1 39×2 40×4 41×4 44×2 45×3","p7":1,"p14":3,"p30":12,"g30":2,"s30":{"m":6,"c":0,"a":6},"mon":[0,0,0,0,0,0,0,0,0,9,25,7],"last":"2026-11-13","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":false,"ph":"202519"},{"id":"w2162600ab3","a":"203095","n":"Nike P-6000 Mid Grey Silver Fur","tab":"now","q":22,"st":{"m":8,"c":11,"a":3,"w":0},"sizes":"36×5 37×5 38×3 39×5 40×3 41×1","p7":7,"p14":8,"p30":8,"g30":1,"s30":{"m":3,"c":0,"a":5},"mon":[0,0,0,0,0,0,0,0,0,0,0,8],"last":"2026-12-08","last_qty":30,"now":27900,"reg":27900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"203095"},{"id":"w6f8f47e483","a":"202965","n":"Nike P-6000 Silver Grey Sail Thermo","tab":"now","q":18,"st":{"m":9,"c":5,"a":4,"w":0},"sizes":"36×3 37×2 38×4 39×3 40×4 41×1 44×1","p7":0,"p14":1,"p30":14,"g30":0,"s30":{"m":6,"c":2,"a":6},"mon":[0,0,0,0,0,0,0,0,3,16,12,8],"last":"2026-11-13","last_qty":24,"now":28900,"reg":28900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"202965"},{"id":"wdeb4700d7f","a":"202971","n":"Nike Dunk Low Panda (B) Fur","tab":"now","q":18,"st":{"m":4,"c":6,"a":8,"w":0},"sizes":"36×6 37×3 38×1 40×4 43×1 45×3","p7":0,"p14":6,"p30":14,"g30":2,"s30":{"m":12,"c":2,"a":0},"mon":[0,0,0,0,0,0,0,0,1,11,16,11],"last":"2026-10-16","last_qty":12,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"202971"},{"id":"w95075a08f2","a":"203098","n":"Nike SB Dunk High Brown White Fur","tab":"now","q":17,"st":{"m":5,"c":6,"a":6,"w":0},"sizes":"40×3 41×3 42×3 43×3 44×3 45×2","p7":1,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,1],"last":"2026-12-08","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"203098"},{"id":"wd1892a4210","a":"202970","n":"Nike Dunk Low Chocolate (B) Fur","tab":"now","q":16,"st":{"m":9,"c":4,"a":3,"w":0},"sizes":"36×4 37×1 38×1 39×2 40×5 41×2 44×1","p7":1,"p14":4,"p30":19,"g30":1,"s30":{"m":12,"c":4,"a":3},"mon":[0,0,0,0,0,0,0,0,0,4,23,15],"last":"2026-10-16","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"202970"},{"id":"w4e9f8538e8","a":"203099","n":"Nike SB Dunk High Navy Grey Fur","tab":"now","q":15,"st":{"m":3,"c":6,"a":6,"w":0},"sizes":"40×3 41×2 42×2 43×2 44×3 45×3","p7":2,"p14":4,"p30":4,"g30":0,"s30":{"m":4,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,4],"last":"2026-12-08","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"203099"},{"id":"w7bc8b22c16","a":"203092","n":"Nike Dunk High Panda Black White Fur","tab":"now","q":14,"st":{"m":5,"c":0,"a":9,"w":0},"sizes":"40×3 41×1 42×2 43×2 44×3 45×3","p7":1,"p14":4,"p30":11,"g30":0,"s30":{"m":8,"c":2,"a":1},"mon":[0,0,0,0,0,0,0,0,0,0,2,9],"last":"2026-11-19","last_qty":24,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":true,"ph":"203092"},{"id":"w3f25b714de","a":"203062","n":"Nike SB Dunk High Stussy Beige Black Fur","tab":"now","q":10,"st":{"m":2,"c":3,"a":5,"w":0},"sizes":"40×3 43×1 44×2 45×4","p7":1,"p14":3,"p30":11,"g30":0,"s30":{"m":5,"c":2,"a":4},"mon":[0,0,0,0,0,0,0,0,0,3,14,8],"last":"2026-11-13","last_qty":12,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":false,"ph":"203062"},{"id":"we2ad5d5948","a":"203025","n":"The North Face Gore-Tex Logo Toe Black Thermo","tab":"now","q":8,"st":{"m":6,"c":0,"a":2,"w":0},"sizes":"43×1 44×5 45×1 46×1","p7":0,"p14":3,"p30":8,"g30":0,"s30":{"m":3,"c":1,"a":4},"mon":[0,0,0,0,0,0,0,0,0,7,13,5],"last":"2026-09-24","last_qty":32,"now":35900,"reg":35900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"203025"},{"id":"w690a1b729c","a":"203093","n":"Nike Dunk High Light Grey White Fur","tab":"now","q":8,"st":{"m":0,"c":0,"a":8,"w":0},"sizes":"40×1 41×1 42×1 43×2 44×2 45×1","p7":1,"p14":2,"p30":9,"g30":0,"s30":{"m":6,"c":2,"a":1},"mon":[0,0,0,0,0,0,0,0,0,0,3,7],"last":"2026-11-19","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":true,"ph":"203093"},{"id":"wb036e26690","a":"202517","n":"Nike Dunk High Retro FUR – Panda Grey Edition","tab":"now","q":7,"st":{"m":0,"c":2,"a":5,"w":0},"sizes":"36×1 37×1 40×1 44×2 45×2","p7":1,"p14":2,"p30":13,"g30":2,"s30":{"m":3,"c":1,"a":9},"mon":[0,0,0,0,0,0,0,0,0,4,26,8],"last":"2026-10-16","last_qty":48,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"202517"},{"id":"wbca911855d","a":"203069","n":"Nike SB Dunk High Stussy Beige Grey Fur","tab":"now","q":6,"st":{"m":1,"c":1,"a":4,"w":0},"sizes":"40×1 44×3 45×2","p7":0,"p14":2,"p30":11,"g30":1,"s30":{"m":4,"c":2,"a":5},"mon":[0,0,0,0,0,0,0,0,0,2,9,9],"last":"2026-11-13","last_qty":6,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":true,"ad":false,"ph":"203069"},{"id":"w2bd0dc34da","a":"203070","n":"Nike SB Dunk High Pigeon Black Red Fur","tab":"now","q":5,"st":{"m":2,"c":2,"a":1,"w":0},"sizes":"36×1 44×2 45×2","p7":0,"p14":2,"p30":16,"g30":0,"s30":{"m":8,"c":3,"a":5},"mon":[0,0,0,0,0,0,0,0,0,10,39,11],"last":"2026-11-13","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":20,"low":[],"hit":false,"ad":false,"ph":"203070"},{"id":"wad7cfe7cfd","a":"203091","n":"Nike Dunk High White Brown Khaki Fur","tab":"later","q":46,"st":{"m":20,"c":15,"a":11,"w":0},"sizes":"36×3 37×3 38×1 39×3 40×9 41×6 42×4 43×4 44×7 45×6","p7":4,"p14":5,"p30":16,"g30":4,"s30":{"m":9,"c":1,"a":6},"mon":[0,0,0,0,0,0,0,0,0,0,7,9],"last":"2026-12-08","last_qty":42,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203091"},{"id":"w63566ba44c","a":"203066","n":"Nike SB Dunk Low Pigeon Grey Orange Fur","tab":"later","q":40,"st":{"m":13,"c":13,"a":14,"w":0},"sizes":"36×5 37×4 38×6 39×4 40×9 41×8 44×2 45×2","p7":6,"p14":9,"p30":16,"g30":2,"s30":{"m":5,"c":2,"a":9},"mon":[0,0,0,0,0,0,0,0,0,0,17,12],"last":"2026-11-19","last_qty":24,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203066"},{"id":"w5f1b842d93","a":"203050","n":"Salomon XT-6 GTX Grey Black Silver Thermo","tab":"later","q":29,"st":{"m":9,"c":4,"a":16,"w":0},"sizes":"36×5 37×2 38×4 40×9 41×6 42×1 43×2","p7":3,"p14":4,"p30":9,"g30":0,"s30":{"m":6,"c":1,"a":2},"mon":[0,0,0,0,0,0,0,0,0,11,18,7],"last":"2026-10-02","last_qty":60,"now":34320,"reg":42900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203050"},{"id":"w060ce53b1b","a":"202623","n":"Nike SB Dunk Low Pro \"Why So Sad?\"","tab":"later","q":19,"st":{"m":6,"c":2,"a":10,"w":1},"sizes":"36×2 37×1 38×1 41×3 42×2 43×7 44×3","p7":3,"p14":4,"p30":4,"g30":2,"s30":{"m":3,"c":0,"a":1},"mon":[11,0,0,1,0,0,0,0,0,6,4,4],"last":"2026-10-16","last_qty":24,"now":16730,"reg":23900,"cur_pct":30,"next":40,"rec":0,"low":[],"hit":false,"ad":true,"ph":"202623"},{"id":"w58c7e56020","a":"203035","n":"On Running Black White Thermo","tab":"later","q":19,"st":{"m":11,"c":4,"a":4,"w":0},"sizes":"36×5 37×3 38×2 39×3 40×3 41×3","p7":1,"p14":2,"p30":7,"g30":0,"s30":{"m":4,"c":1,"a":2},"mon":[0,0,0,0,0,0,0,0,0,24,9,3],"last":"2026-11-13","last_qty":24,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203035"},{"id":"w9c487bb905","a":"203026","n":"Nike Zoom Vomero Roam Dark Grey Thermo","tab":"later","q":16,"st":{"m":8,"c":6,"a":2,"w":0},"sizes":"43×2 44×7 45×3 46×4","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,9,6,0],"last":"2026-09-24","last_qty":24,"now":28720,"reg":35900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203026"},{"id":"w23724a44f8","a":"203042","n":"Nike P-6000 Triple Black Thermo","tab":"later","q":16,"st":{"m":7,"c":2,"a":7,"w":0},"sizes":"41×2 42×7 43×2 44×4 45×1","p7":0,"p14":2,"p30":3,"g30":0,"s30":{"m":1,"c":0,"a":2},"mon":[0,0,0,0,0,0,0,0,0,3,6,2],"last":"2026-10-02","last_qty":29,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203042"},{"id":"w4ac19f4666","a":"203038","n":"On Running White Black Gradient Thermo","tab":"later","q":14,"st":{"m":8,"c":1,"a":5,"w":0},"sizes":"36×4 37×2 38×4 39×1 40×2 41×1","p7":1,"p14":2,"p30":6,"g30":3,"s30":{"m":3,"c":0,"a":3},"mon":[0,0,0,0,0,0,0,0,0,9,5,4],"last":"2026-11-13","last_qty":18,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203038"},{"id":"wc23de449ee","a":"203051","n":"Salomon XT-6 GTX Cream Olive Black Thermo","tab":"later","q":14,"st":{"m":4,"c":3,"a":7,"w":0},"sizes":"40×3 41×6 42×4 43×1","p7":1,"p14":1,"p30":4,"g30":0,"s30":{"m":4,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,5,6,4],"last":"2026-10-02","last_qty":30,"now":34320,"reg":42900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203051"},{"id":"w50fd605ddc","a":"203079","n":"Salomon Gore-Tex Moc Grey Thermo","tab":"later","q":14,"st":{"m":7,"c":0,"a":7,"w":0},"sizes":"41×2 42×3 43×3 44×4 45×2","p7":1,"p14":2,"p30":2,"g30":0,"s30":{"m":1,"c":0,"a":1},"mon":[0,0,0,0,0,0,0,0,0,0,0,2],"last":"2026-11-13","last_qty":16,"now":27920,"reg":34900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203079"},{"id":"w7a0f080878","a":"203023","n":"The North Face Gore-Tex Logo Toe Grey Thermo","tab":"later","q":13,"st":{"m":5,"c":3,"a":5,"w":0},"sizes":"43×5 44×5 45×1 46×2","p7":2,"p14":3,"p30":8,"g30":1,"s30":{"m":3,"c":4,"a":1},"mon":[0,0,0,0,0,0,0,0,0,0,4,6],"last":"2026-09-24","last_qty":24,"now":25100,"reg":35900,"cur_pct":30,"next":40,"rec":0,"low":[],"hit":true,"ad":true,"ph":"203023"},{"id":"wd5c8c1932a","a":"203043","n":"Nike Gore-Tex Mid Black Silver Fur","tab":"later","q":13,"st":{"m":4,"c":1,"a":8,"w":0},"sizes":"41×1 43×8 44×2 45×2","p7":1,"p14":2,"p30":7,"g30":1,"s30":{"m":5,"c":0,"a":2},"mon":[0,0,0,0,0,0,0,0,0,2,9,5],"last":"2026-10-02","last_qty":30,"now":20720,"reg":25900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203043"},{"id":"wbb9546ac47","a":"203060","n":"UGG Classic Mini Lace-Up Weather Dune","tab":"later","q":13,"st":{"m":6,"c":1,"a":6,"w":0},"sizes":"40×2 41×4 42×3 43×2 44×2","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":0,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,3,1],"last":"2026-10-13","last_qty":18,"now":45430,"reg":64900,"cur_pct":30,"next":40,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203060"},{"id":"wad30fd830c","a":"203024","n":"Nike Zoom Vomero Roam Dark Brown Khaki Thermo","tab":"later","q":12,"st":{"m":7,"c":1,"a":4,"w":0},"sizes":"41×1 43×3 44×1 45×3 46×4","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,7,13,0],"last":"2026-09-24","last_qty":32,"now":28720,"reg":35900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203024"},{"id":"wef33077289","a":"203022","n":"Nike Zoom Vomero Roam Triple Black Thermo","tab":"later","q":9,"st":{"m":6,"c":1,"a":2,"w":0},"sizes":"43×2 44×5 45×1 46×1","p7":0,"p14":0,"p30":3,"g30":0,"s30":{"m":1,"c":1,"a":1},"mon":[0,0,0,0,0,0,0,0,3,11,7,1],"last":"2026-09-24","last_qty":32,"now":28720,"reg":35900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203022"},{"id":"w3859c135e6","a":"203078","n":"On Running White Gold Burgundy Thermo","tab":"later","q":9,"st":{"m":5,"c":0,"a":4,"w":0},"sizes":"36×2 37×1 38×2 39×2 40×1 41×1","p7":0,"p14":1,"p30":2,"g30":1,"s30":{"m":2,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,1],"last":"2026-11-13","last_qty":12,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203078"},{"id":"w1ae04539dd","a":"203084","n":"Nike Air Jordan 1 Low Panda Black White Fur","tab":"later","q":9,"st":{"m":4,"c":0,"a":5,"w":0},"sizes":"36×3 37×2 39×1 40×2 41×1","p7":1,"p14":1,"p30":4,"g30":1,"s30":{"m":1,"c":1,"a":2},"mon":[0,0,0,0,0,0,0,0,0,0,6,2],"last":"2026-11-13","last_qty":18,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203084"},{"id":"wb40abec9f2","a":"203052","n":"Nike Zoom Cordura Mid Black Fur","tab":"later","q":8,"st":{"m":4,"c":0,"a":4,"w":0},"sizes":"43×2 44×3 45×2 46×1","p7":0,"p14":0,"p30":2,"g30":0,"s30":{"m":0,"c":0,"a":2},"mon":[0,0,0,0,0,0,0,0,0,2,5,1],"last":"2026-10-02","last_qty":16,"now":26530,"reg":37900,"cur_pct":30,"next":40,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203052"},{"id":"w68b20e653a","a":"203049","n":"Off-White Be Right Back Black Dark Grey Fur","tab":"later","q":7,"st":{"m":3,"c":1,"a":3,"w":0},"sizes":"41×2 43×4 46×1","p7":0,"p14":0,"p30":5,"g30":0,"s30":{"m":3,"c":0,"a":2},"mon":[0,0,0,0,0,0,0,0,0,2,4,4],"last":"2026-10-02","last_qty":16,"now":31920,"reg":39900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203049"},{"id":"w7fd296ed81","a":"203039","n":"Off-White Be Right Back Black Fur","tab":"later","q":6,"st":{"m":4,"c":0,"a":2,"w":0},"sizes":"43×1 44×4 45×1","p7":1,"p14":1,"p30":6,"g30":0,"s30":{"m":2,"c":0,"a":4},"mon":[0,0,0,0,0,0,0,0,0,4,1,5],"last":"2026-10-02","last_qty":16,"now":27900,"reg":39900,"cur_pct":30,"next":40,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203039"},{"id":"wb6c61669ec","a":"203088","n":"On Running Dark Navy Thermo","tab":"later","q":6,"st":{"m":5,"c":0,"a":1,"w":0},"sizes":"40×1 42×2 43×2 44×1","p7":0,"p14":1,"p30":3,"g30":1,"s30":{"m":2,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,2],"last":"2026-11-13","last_qty":12,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203088"},{"id":"w853cdefe09","a":"203033","n":"On Running Navy White Thermo","tab":"later","q":5,"st":{"m":3,"c":0,"a":2,"w":0},"sizes":"36×1 37×1 40×2 41×1","p7":0,"p14":0,"p30":2,"g30":0,"s30":{"m":1,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,6,5,0],"last":"2026-09-30","last_qty":18,"now":19920,"reg":24900,"cur_pct":20,"next":30,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203033"},{"id":"w72e009a620","a":"203021","n":"UGG Tazz Beige Natural Fur","tab":"keep","q":20,"st":{"m":8,"c":6,"a":6,"w":0},"sizes":"36×3 37×4 38×5 39×4 40×4","p7":0,"p14":1,"p30":3,"g30":0,"s30":{"m":2,"c":0,"a":1},"mon":[0,0,0,0,0,0,0,0,0,1,0,3],"last":"2026-09-24","last_qty":24,"now":26940,"reg":44900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203021"},{"id":"wce2a2c6936","a":"203028","n":"UGG Tazz Burnt Olive Natural Fur","tab":"keep","q":20,"st":{"m":7,"c":7,"a":6,"w":0},"sizes":"36×3 37×4 38×5 39×5 40×3","p7":0,"p14":1,"p30":2,"g30":0,"s30":{"m":1,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,3,1],"last":"2026-09-30","last_qty":24,"now":26940,"reg":44900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203028"},{"id":"wf615a94133","a":"203020","n":"UGG Classic Ultra Mini Platform Chestnut Natural Fur","tab":"keep","q":15,"st":{"m":8,"c":4,"a":3,"w":0},"sizes":"36×2 37×1 38×6 39×3 40×3","p7":1,"p14":1,"p30":1,"g30":0,"s30":{"m":0,"c":0,"a":1},"mon":[0,0,0,0,0,0,0,0,0,1,2,1],"last":"2026-09-24","last_qty":18,"now":26940,"reg":44900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203020"},{"id":"w6d8808bc63","a":"203027","n":"UGG Classic Ultra Mini Platform Black Natural Fur","tab":"keep","q":14,"st":{"m":6,"c":6,"a":2,"w":0},"sizes":"36×2 37×2 38×3 39×5 40×2","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,0,2,1],"last":"2026-09-24","last_qty":18,"now":26940,"reg":44900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203027"},{"id":"w22d5771277","a":"202633","n":"Nike Air Force 1 Low Black Fur K","tab":"keep","q":13,"st":{"m":7,"c":0,"a":5,"w":1},"sizes":"36×2 37×4 38×5 39×2","p7":1,"p14":1,"p30":2,"g30":1,"s30":{"m":1,"c":0,"a":1},"mon":[0,0,0,0,0,0,0,0,0,0,0,2],"last":"2025-11-12","last_qty":24,"now":17450,"reg":34900,"cur_pct":50,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202633"},{"id":"w81a22547e7","a":"203037","n":"Nike Running Grey White Thermo","tab":"keep","q":12,"st":{"m":4,"c":3,"a":5,"w":0},"sizes":"41×1 42×4 43×2 44×2 45×3","p7":0,"p14":1,"p30":2,"g30":0,"s30":{"m":1,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,3,1,1],"last":"2026-10-02","last_qty":18,"now":13900,"reg":19900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203037"},{"id":"w2c8c755457","a":"202624","n":"Nike SB Dunk Low AE86","tab":"keep","q":10,"st":{"m":5,"c":0,"a":5,"w":0},"sizes":"36×5 37×2 38×2 44×1","p7":1,"p14":1,"p30":6,"g30":3,"s30":{"m":2,"c":0,"a":4},"mon":[8,3,0,0,0,0,0,0,1,1,2,4],"last":"2025-11-12","last_qty":84,"now":13740,"reg":22900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"202624"},{"id":"w049bdcef68","a":"203030","n":"UGG Tazz Knit Collar Chestnut Natural Fur","tab":"keep","q":10,"st":{"m":5,"c":3,"a":2,"w":0},"sizes":"36×4 37×2 38×2 39×1 40×1","p7":1,"p14":4,"p30":8,"g30":0,"s30":{"m":3,"c":2,"a":3},"mon":[0,0,0,0,0,0,0,0,0,5,4,6],"last":"2026-09-30","last_qty":24,"now":31400,"reg":44900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203030"},{"id":"w5a167999af","a":"203059","n":"UGG Classic Mini Lace-Up Weather Chestnut","tab":"keep","q":10,"st":{"m":3,"c":4,"a":3,"w":0},"sizes":"40×2 41×3 42×3 43×1 44×1","p7":2,"p14":3,"p30":6,"g30":1,"s30":{"m":3,"c":0,"a":3},"mon":[0,0,0,0,0,0,0,0,0,0,3,4],"last":"2026-10-13","last_qty":18,"now":38940,"reg":64900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203059"},{"id":"w622218845e","a":"203045","n":"Nike Running Black White Thermo","tab":"keep","q":9,"st":{"m":4,"c":2,"a":3,"w":0},"sizes":"41×3 42×1 43×1 45×4","p7":3,"p14":3,"p30":6,"g30":0,"s30":{"m":3,"c":1,"a":2},"mon":[0,0,0,0,0,0,0,0,0,3,5,5],"last":"2026-10-02","last_qty":24,"now":13900,"reg":19900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203045"},{"id":"w45bdebf7ad","a":"203046","n":"Leather Sneaker Black Tan Fur","tab":"keep","q":9,"st":{"m":1,"c":0,"a":8,"w":0},"sizes":"41×2 42×1 43×4 44×2","p7":0,"p14":1,"p30":1,"g30":2,"s30":{"m":0,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,6,3,1],"last":"2026-10-02","last_qty":24,"now":13230,"reg":18900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203046"},{"id":"wa887130a3b","a":"202630","n":"Nike Air Force 1 Mid Winter White K","tab":"keep","q":8,"st":{"m":4,"c":0,"a":4,"w":0},"sizes":"36×5 37×2 38×1","p7":0,"p14":0,"p30":2,"g30":0,"s30":{"m":2,"c":0,"a":0},"mon":[1,0,0,0,0,0,0,0,0,2,2,1],"last":"2025-11-12","last_qty":24,"now":20940,"reg":34900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202630"},{"id":"wb1051b2736","a":"203044","n":"Nike Running Navy White Thermo","tab":"keep","q":8,"st":{"m":3,"c":2,"a":3,"w":0},"sizes":"41×1 42×4 43×1 44×1 45×1","p7":2,"p14":3,"p30":5,"g30":0,"s30":{"m":2,"c":1,"a":2},"mon":[0,0,0,0,0,0,0,0,0,1,3,3],"last":"2026-10-02","last_qty":18,"now":13900,"reg":19900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203044"},{"id":"w0c0f8e0b01","a":"203082","n":"Nike Air Jordan 1 Low Black White Grey Fur","tab":"keep","q":8,"st":{"m":1,"c":0,"a":7,"w":0},"sizes":"36×3 37×2 38×1 39×1 41×1","p7":1,"p14":5,"p30":12,"g30":1,"s30":{"m":10,"c":0,"a":2},"mon":[0,0,0,0,0,0,0,0,0,0,7,7],"last":"2026-11-13","last_qty":24,"now":19920,"reg":24900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203082"},{"id":"wfb992d869c","a":"201612","n":"New Balance 574 Total Dark Grey Winter NK","tab":"keep","q":7,"st":{"m":0,"c":7,"a":0,"w":0},"sizes":"36×3 38×1 41×2 42×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,1,1,0],"last":null,"last_qty":0,"now":15900,"reg":21900,"cur_pct":27,"next":0,"rec":0,"low":[60],"hit":false,"ad":false,"ph":"201612"},{"id":"w46311a784c","a":"203029","n":"UGG Tazz Knit Collar Black Natural Fur","tab":"keep","q":7,"st":{"m":2,"c":5,"a":0,"w":0},"sizes":"36×2 37×1 38×1 39×2 40×1","p7":1,"p14":3,"p30":11,"g30":0,"s30":{"m":6,"c":1,"a":4},"mon":[0,0,0,0,0,0,0,0,0,0,6,6],"last":"2026-09-30","last_qty":18,"now":31400,"reg":44900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203029"},{"id":"w8978355068","a":"203040","n":"Zara Leather Sneaker Black Fur","tab":"keep","q":7,"st":{"m":3,"c":0,"a":4,"w":0},"sizes":"40×3 41×1 44×2 45×1","p7":1,"p14":4,"p30":10,"g30":3,"s30":{"m":4,"c":1,"a":5},"mon":[0,0,0,0,0,0,0,0,0,4,9,5],"last":"2026-10-02","last_qty":30,"now":23900,"reg":23900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":true,"ad":false,"ph":"203040"},{"id":"wf59db71a5d","a":"203047","n":"Leather Sneaker Triple Black Fur","tab":"keep","q":7,"st":{"m":2,"c":0,"a":5,"w":0},"sizes":"40×2 41×1 42×1 43×2 44×1","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,3,3,0],"last":"2026-10-02","last_qty":12,"now":13230,"reg":18900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203047"},{"id":"wf56ad6ddf9","a":"202512","n":"Nike Air Force 1 Mid Winter White Z","tab":"keep","q":6,"st":{"m":1,"c":0,"a":5,"w":0},"sizes":"36×3 40×1 45×2","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":0,"c":0,"a":1},"mon":[1,1,1,0,0,0,0,0,0,1,0,1],"last":"2025-09-03","last_qty":72,"now":14340,"reg":23900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202512"},{"id":"wed875f55ab","a":"202631","n":"Nike Air Force 1 Low White Fur K","tab":"keep","q":6,"st":{"m":2,"c":1,"a":3,"w":0},"sizes":"36×3 37×1 38×1 39×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,3,1,0],"last":"2025-11-12","last_qty":24,"now":20940,"reg":34900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202631"},{"id":"w77ca5c7bd0","a":"202952","n":"Nike Gore-Tex Termo Black Grey Swoosh","tab":"keep","q":6,"st":{"m":3,"c":3,"a":0,"w":0},"sizes":"40×2 41×3 44×1","p7":1,"p14":2,"p30":5,"g30":1,"s30":{"m":3,"c":2,"a":0},"mon":[0,0,0,0,0,0,0,0,2,2,3,3],"last":"2026-09-10","last_qty":24,"now":23000,"reg":32900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"202952"},{"id":"w34cb27e578","a":"202964","n":"Nike P-6000 Black Anthracite Thermo","tab":"keep","q":6,"st":{"m":6,"c":0,"a":0,"w":0},"sizes":"36×1 37×1 40×2 44×1 45×1","p7":1,"p14":2,"p30":6,"g30":0,"s30":{"m":4,"c":1,"a":1},"mon":[0,0,0,0,0,0,0,0,5,14,7,3],"last":"2026-09-17","last_qty":36,"now":23120,"reg":28900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202964"},{"id":"wfba61b860d","a":"202996","n":"Nike Boots Black Fur","tab":"keep","q":6,"st":{"m":3,"c":2,"a":1,"w":0},"sizes":"41×1 42×1 44×2 45×1 46×1","p7":2,"p14":3,"p30":3,"g30":1,"s30":{"m":3,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,8,7,3],"last":"2026-09-21","last_qty":24,"now":34320,"reg":42900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"202996"},{"id":"wd4bc3bcfe6","a":"203058","n":"UGG Classic Mini Lace-Up Weather Black","tab":"keep","q":6,"st":{"m":2,"c":0,"a":4,"w":0},"sizes":"41×2 42×2 43×1 44×1","p7":2,"p14":3,"p30":3,"g30":0,"s30":{"m":3,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,4,4,3],"last":"2026-10-13","last_qty":18,"now":51920,"reg":64900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203058"},{"id":"w6b23a65ece","a":"203063","n":"Nike Air Jordan 4 White Burgundy Fur","tab":"keep","q":6,"st":{"m":0,"c":1,"a":5,"w":0},"sizes":"41×3 44×1 45×2","p7":2,"p14":4,"p30":19,"g30":6,"s30":{"m":14,"c":1,"a":4},"mon":[0,0,0,0,0,0,0,0,0,7,26,10],"last":"2026-11-13","last_qty":12,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203063"},{"id":"w000d6e40fa","a":"203081","n":"The North Face Glenclyffe Low Light Grey Thermo","tab":"keep","q":6,"st":{"m":2,"c":2,"a":2,"w":0},"sizes":"40×2 41×1 42×1 43×1 44×1","p7":3,"p14":6,"p30":13,"g30":0,"s30":{"m":5,"c":5,"a":3},"mon":[0,0,0,0,0,0,0,0,0,0,4,10],"last":"2026-11-13","last_qty":18,"now":35900,"reg":35900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":true,"ad":false,"ph":"203081"},{"id":"w47acd24213","a":"203083","n":"Nike Air Jordan 1 Low White Wolf Grey Fur","tab":"keep","q":6,"st":{"m":2,"c":0,"a":4,"w":0},"sizes":"36×1 38×1 39×2 40×1 41×1","p7":4,"p14":6,"p30":10,"g30":1,"s30":{"m":6,"c":1,"a":3},"mon":[0,0,0,0,0,0,0,0,0,0,8,8],"last":"2026-11-13","last_qty":24,"now":19920,"reg":24900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":true,"ph":"203083"},{"id":"w4a2952140e","a":"201604","n":"Nike Wmns Air Force 1 High Utility 2.0 'Summit White NK","tab":"keep","q":5,"st":{"m":0,"c":0,"a":5,"w":0},"sizes":"40×1 41×1 42×1 43×1 44×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":null,"last_qty":0,"now":12900,"reg":12900,"cur_pct":0,"next":0,"rec":0,"low":[10,15,20,30,40,50,60],"hit":false,"ad":false,"ph":"201604"},{"id":"w39b05c76c3","a":"203080","n":"The North Face Glenclyffe Low Black Thermo","tab":"keep","q":5,"st":{"m":3,"c":1,"a":1,"w":0},"sizes":"40×1 41×1 42×2 44×1","p7":4,"p14":4,"p30":8,"g30":0,"s30":{"m":1,"c":3,"a":4},"mon":[0,0,0,0,0,0,0,0,0,0,5,7],"last":"2026-11-13","last_qty":18,"now":28720,"reg":35900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203080"},{"id":"w4c81c85721","a":"202518","n":"Nike Dunk Mid Classic FUR – White/Black Contrast Edition","tab":"keep","q":4,"st":{"m":0,"c":0,"a":4,"w":0},"sizes":"36×3 45×1","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":0,"c":0,"a":1},"mon":[0,0,0,0,0,0,0,0,0,1,1,1],"last":"2025-11-12","last_qty":54,"now":14340,"reg":23900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202518"},{"id":"waf89ed2831","a":"202560","n":"Nike Air Force Mid White","tab":"keep","q":4,"st":{"m":0,"c":2,"a":2,"w":0},"sizes":"40×1 45×3","p7":2,"p14":4,"p30":11,"g30":3,"s30":{"m":1,"c":4,"a":6},"mon":[0,0,0,0,0,0,0,0,0,13,22,7],"last":"2026-10-16","last_qty":48,"now":19920,"reg":24900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202560"},{"id":"wbff068e963","a":"203032","n":"Lacoste Elite Active Light Grey Black Thermo","tab":"keep","q":4,"st":{"m":2,"c":1,"a":1,"w":0},"sizes":"41×1 42×1 44×1 45×1","p7":2,"p14":3,"p30":4,"g30":2,"s30":{"m":3,"c":0,"a":1},"mon":[0,0,0,0,0,0,0,0,0,5,8,3],"last":"2026-12-08","last_qty":5,"now":29900,"reg":29900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203032"},{"id":"w5df2b6999c","a":"203048","n":"Leather Sneaker Navy White Fur","tab":"keep","q":4,"st":{"m":1,"c":1,"a":2,"w":0},"sizes":"42×1 43×2 44×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2026-10-02","last_qty":6,"now":13230,"reg":18900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203048"},{"id":"wce4645f9b9","a":"203085","n":"Nike Air Jordan 1 Low Triple White Fur","tab":"keep","q":4,"st":{"m":1,"c":0,"a":3,"w":0},"sizes":"36×2 37×1 40×1","p7":4,"p14":4,"p30":10,"g30":0,"s30":{"m":7,"c":1,"a":2},"mon":[0,0,0,0,0,0,0,0,0,0,10,5],"last":"2026-11-13","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203085"},{"id":"w9059f187a5","a":"203087","n":"On Running Black White Logo Thermo","tab":"keep","q":4,"st":{"m":0,"c":0,"a":4,"w":0},"sizes":"42×2 43×1 44×1","p7":1,"p14":2,"p30":9,"g30":3,"s30":{"m":5,"c":2,"a":2},"mon":[0,0,0,0,0,0,0,0,0,0,8,2],"last":"2026-11-13","last_qty":18,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203087"},{"id":"w6f31c61756","a":"202497","n":"Columbia Outdoor Waterproof Shoes","tab":"tail","q":3,"st":{"m":2,"c":0,"a":1,"w":0},"sizes":"40×1 41×1 42×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,0],"last":"2025-09-03","last_qty":11,"now":12950,"reg":25900,"cur_pct":50,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202497"},{"id":"w56d18fb38c","a":"202593","n":"Nike ACG Mountain Fly Low \"Dark Brown\"","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"42×3","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2025-10-03","last_qty":24,"now":13950,"reg":27900,"cur_pct":50,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202593"},{"id":"wfb8c78ce9f","a":"202960","n":"Nike Gore-Tex Termo Black","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"41×3","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,6,5,3,0],"last":"2026-09-10","last_qty":12,"now":32900,"reg":32900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202960"},{"id":"wf59cd9d233","a":"203034","n":"Lacoste Elite Active White Green Thermo","tab":"tail","q":3,"st":{"m":2,"c":0,"a":1,"w":0},"sizes":"41×1 45×2","p7":0,"p14":0,"p30":1,"g30":2,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,11,1,0],"last":"2026-09-30","last_qty":18,"now":23920,"reg":29900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203034"},{"id":"wd35e993f95","a":"203064","n":"Nike Air Jordan 4 White Grey Black Fur","tab":"tail","q":3,"st":{"m":0,"c":0,"a":3,"w":0},"sizes":"41×1 45×2","p7":0,"p14":5,"p30":19,"g30":0,"s30":{"m":9,"c":4,"a":6},"mon":[0,0,0,0,0,0,0,0,0,8,34,8],"last":"2026-11-13","last_qty":12,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203064"},{"id":"wd0d3715003","a":"203067","n":"Nike Air Jordan 4 Black White Fur","tab":"tail","q":3,"st":{"m":0,"c":2,"a":1,"w":0},"sizes":"36×1 37×1 44×1","p7":0,"p14":0,"p30":17,"g30":3,"s30":{"m":6,"c":5,"a":6},"mon":[0,0,0,0,0,0,0,0,0,4,30,6],"last":"2026-11-13","last_qty":24,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203067"},{"id":"w9261ccc436","a":"203094","n":"Nike Air Jordan 4 Triple Grey Fur","tab":"tail","q":3,"st":{"m":0,"c":3,"a":0,"w":0},"sizes":"36×1 38×1 39×1","p7":1,"p14":5,"p30":26,"g30":4,"s30":{"m":9,"c":5,"a":12},"mon":[0,0,0,0,0,0,0,0,0,0,12,15],"last":"2026-11-19","last_qty":36,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203094"},{"id":"w07c4e685cf","a":"202071","n":"Nike Air Force 1 Low Winter Black White Z","tab":"tail","q":2,"st":{"m":0,"c":0,"a":1,"w":1},"sizes":"39×1 40×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2024-12-19","last_qty":24,"now":12950,"reg":25900,"cur_pct":50,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202071"},{"id":"wfccc2cc026","a":"202510","n":"Nike Air Force 1 Classic – Panda Colorway","tab":"tail","q":2,"st":{"m":0,"c":0,"a":2,"w":0},"sizes":"42×1 43×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2025-09-03","last_qty":48,"now":17430,"reg":24900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202510"},{"id":"wac0332728b","a":"202625","n":"Nike Dunk Low Retro SE \"Monsoon Blue\"","tab":"tail","q":2,"st":{"m":1,"c":0,"a":1,"w":0},"sizes":"36×1 38×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[5,1,0,0,0,0,0,0,0,1,2,0],"last":"2025-11-12","last_qty":48,"now":22900,"reg":22900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202625"},{"id":"w2cfc25c0ad","a":"202973","n":"Vans Knu Skool Black White Fur","tab":"tail","q":2,"st":{"m":1,"c":1,"a":0,"w":0},"sizes":"41×1 45×1","p7":0,"p14":2,"p30":10,"g30":3,"s30":{"m":9,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,1,1,8,4],"last":"2026-09-17","last_qty":24,"now":17400,"reg":24900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202973"},{"id":"w956c8f6764","a":"202994","n":"Nike Air Max Plus Black Thermo","tab":"tail","q":2,"st":{"m":1,"c":1,"a":0,"w":0},"sizes":"42×2","p7":0,"p14":0,"p30":2,"g30":0,"s30":{"m":2,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,2,9,6,1],"last":"2026-09-21","last_qty":24,"now":23120,"reg":28900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202994"},{"id":"w7542b50a61","a":"203068","n":"Nike Air Jordan 4 Black Grey Speckle Fur","tab":"tail","q":2,"st":{"m":0,"c":1,"a":1,"w":0},"sizes":"40×1 45×1","p7":0,"p14":1,"p30":10,"g30":2,"s30":{"m":2,"c":3,"a":5},"mon":[0,0,0,0,0,0,0,0,0,14,21,6],"last":"2026-10-16","last_qty":48,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203068"},{"id":"w2814cc097a","a":"200026","n":"Nike Air Force 1 Mid Winter Black T","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"37×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,0],"last":null,"last_qty":0,"now":3380,"reg":3380,"cur_pct":0,"next":0,"rec":0,"low":[10,15,20,30,40,50,60],"hit":false,"ad":false,"ph":"200026"},{"id":"wa59675e6d0","a":"201607","n":"Ugg Boots Brown NK","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"41×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":null,"last_qty":0,"now":19140,"reg":31900,"cur_pct":40,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"201607"},{"id":"w96569cdb72","a":"201922","n":"Nike Blazer Low '77 Vintage White Black K","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"36×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2024-09-04","last_qty":74,"now":12900,"reg":26900,"cur_pct":52,"next":0,"rec":0,"low":[60],"hit":false,"ad":false,"ph":"201922"},{"id":"w9964b8ed4b","a":"201952","n":"Nike Dunk Low Sail Light Bone Fur","tab":"tail","q":1,"st":{"m":0,"c":0,"a":1,"w":0},"sizes":"46×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2024-09-23","last_qty":40,"now":9960,"reg":24900,"cur_pct":60,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"201952"},{"id":"w63487b231e","a":"201954","n":"Nike Dunk Mid Winter Panda Z","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"37×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[1,0,0,0,0,0,0,0,0,0,1,0],"last":"2024-11-21","last_qty":48,"now":9900,"reg":26900,"cur_pct":63,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"201954"},{"id":"w6160b6eb9c","a":"202031","n":"Vans Knu Skool Winter Black K","tab":"tail","q":1,"st":{"m":0,"c":0,"a":1,"w":0},"sizes":"36×1","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,0,1],"last":"2024-11-19","last_qty":68,"now":20930,"reg":29900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202031"},{"id":"wd439b7cc1a","a":"202032","n":"Nike Blazer Mid 77 Vintage White Black Fur K","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"36×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2024-11-19","last_qty":78,"now":9030,"reg":36900,"cur_pct":76,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202032"},{"id":"w95700edbf2","a":"202523","n":"Nike Air Force 1 Mid FUR – All Black Edition with White Accent","tab":"tail","q":1,"st":{"m":0,"c":0,"a":1,"w":0},"sizes":"36×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"last":"2025-09-03","last_qty":48,"now":19120,"reg":23900,"cur_pct":20,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202523"},{"id":"wf8b9af02ec","a":"202607","n":"Saucony MID “Shadow 5000”","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"45×1","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,0,1],"last":"2025-11-05","last_qty":32,"now":12900,"reg":29900,"cur_pct":57,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"202607"},{"id":"w1e9a20023e","a":"203031","n":"Salomon Hiking Mid Black Grey White Fur","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"46×1","p7":2,"p14":3,"p30":9,"g30":0,"s30":{"m":4,"c":0,"a":5},"mon":[0,0,0,0,0,0,0,0,0,6,8,7],"last":"2026-09-30","last_qty":24,"now":34900,"reg":34900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203031"},{"id":"wf8226f5a0f","a":"203036","n":"Lacoste Elite Active Mint Olive Thermo","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"41×1","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,5,0,0],"last":"2026-09-30","last_qty":6,"now":20930,"reg":29900,"cur_pct":30,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203036"},{"id":"w7bd1608d43","a":"203065","n":"Nike Air Jordan 4 Black Grey Red Fur","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"36×1","p7":1,"p14":2,"p30":22,"g30":2,"s30":{"m":10,"c":7,"a":5},"mon":[0,0,0,0,0,0,0,0,0,7,26,15],"last":"2026-11-13","last_qty":6,"now":24900,"reg":24900,"cur_pct":0,"next":0,"rec":0,"low":[],"hit":false,"ad":false,"ph":"203065"}],"steps":[0,10,15,20,30,40,50,60],"fingerprint":"04d4abf2c63292133834b2c1142d1d46ab7564b7947c4bb3137312e821c48224"}, CONFIG={"url":"https://pfnmrjbnvczymflvuvsc.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmbm1yamJudmN6eW1mbHZ1dnNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5MjIwNTIsImV4cCI6MjA4ODQ5ODA1Mn0.g91-jKE6_pmi8eI_f_IwMe1hs0DPMk1icafqqOYiKdY","progress_id":"MARKDOWN-WINTER-2026-12-22","photos":"winter-review-2026-12-22-photos.json"};
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const n0 = v => Math.round(v).toLocaleString('ru-RU');
+  const pl = (n, a, b, c) => (n % 100 >= 11 && n % 100 <= 14 ? c : n % 10 === 1 ? a : [2,3,4].includes(n % 10) ? b : c);
+  const pairs = n => n0(n) + ' ' + pl(Math.round(n), 'пара', 'пары', 'пар');
+  const rc = v => String(v).replace('.', ',');
+  const models = n => n0(n) + ' ' + pl(n, 'модель', 'модели', 'моделей');
+  const fmtd = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '—';
+  const days = n => n0(n) + ' дн.';
+  const items = PACKAGE.items, ids = new Set(items.map(i => i.id)), byId = Object.fromEntries(items.map(i => [i.id, i]));
+  const STEPS = PACKAGE.steps;
+  const cnt = t => items.filter(i => i.tab === t), qs = t => cnt(t).reduce((a, i) => a + i.q, 0);
+  const TABS = [
+    {id: 'sum', title: 'Сводка', short: 'сводка', note: []},
+    {id: 'now', title: '2 января −20%', short: '2 января', note: [
+      '<b>Эти модели стоят по полной цене.</b> Предлагаю поставить на них −20% вечером 2 января. Если согласны со всеми, нажмите кнопку «Согласиться с предложением на показанных». Если какую-то модель не снижать, нажмите на ней «Не трогать», если снижать сильнее, нажмите свой процент.']},
+    {id: 'later', title: 'Проверить 12 января', short: '12 января', note: [
+      '<b>Скидка здесь уже стоит, но пары идут медленно.</b> Сейчас цену не меняем. 12 января посмотрим продажи ещё раз. В карточке написано, какой процент предложу, если модель не пойдёт. Если считаете, что глубже нужно сразу, нажмите процент.']},
+    {id: 'keep', title: 'Не трогать', short: 'не трогать', note: [
+      '<b>Либо продаётся само, либо скидка уже глубокая.</b> Предлагаю оставить цену.']},
+    {id: 'tail', title: 'Хвосты', short: 'хвосты', note: [
+      '<b>Остались последние одна, две или три пары.</b> Предлагаю оставить цену: переклеивать ради них нет смысла.']},
+  ];
+  const DECIDE = ['now', 'later', 'keep', 'tail'];
+  const FILTERS = [['all', 'Все'], ['hit', 'Хиты'], ['open', 'Не решено'], ['diff', 'Не как предложено']];
+  const storageKey = 'markdown-plan-v1:' + CONFIG.progress_id + ':' + PACKAGE.fingerprint;
+  let chosen = {}, pending = {}, ready = false, working = false, blocked = false, PHOTOS = {};
+  let tab = TABS[0].id, filter = Object.fromEntries(TABS.map(t => [t.id, 'all']));
+  const okVal = v => v === null || STEPS.includes(v);
+  try {
+    const cached = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    for (const [id, v] of Object.entries(cached.chosen || {})) if (ids.has(id) && STEPS.includes(v)) chosen[id] = v;
+    for (const [id, v] of Object.entries(cached.pending || {})) if (ids.has(id) && okVal(v?.value)) pending[id] = v;
+    if (cached.tab && TABS.some(t => t.id === cached.tab)) tab = cached.tab;
+  } catch (_) {}
+  const value = id => id in pending ? pending[id].value : (id in chosen ? chosen[id] : null);
+  function persist() { try {localStorage.setItem(storageKey, JSON.stringify({chosen, pending, tab}));} catch (_) {} }
+  function status(message, error = false) {
+    $('sync').textContent = message; $('sync').classList.toggle('error', error);
+    $('retry').hidden = !error || blocked;
+  }
+  const priceAt = (item, p) => Math.round(item.reg * (100 - p) / 100 / 10) * 10;
+  const passes = item => {
+    const f = filter[item.tab], v = value(item.id);
+    return f === 'all' || (f === 'hit' && item.hit) || (f === 'open' && v === null) || (f === 'diff' && v !== null && v !== item.rec);
+  };
+  function resultHtml(item) {
+    const v = value(item.id), p = v === null ? item.rec : v;
+    const label = v === null ? 'Предложение' : 'Выбрано';
+    if (p === 0 || p === item.cur_pct) {
+      const keep = item.cur_pct ? `цена остаётся <b>${n0(item.now)} ₸</b> (уже −${item.cur_pct}%)` : `цена остаётся <b>${n0(item.reg)} ₸</b>`;
+      return `${label}: не трогать, ${keep}`;
+    }
+    const np = priceAt(item, p);
+    let s = `${label}: −${p}% от обычной цены → <b>${n0(np)} ₸</b>`;
+    if (item.low.includes(p)) s += ' · <span class="bad">ниже закупа</span>';
+    if (p < item.cur_pct) s += ' · <span class="bad">это повышение: сейчас уже −' + item.cur_pct + '%</span>';
+    return s;
+  }
+  function draw() {
+    let visible = 0;
+    const sums = {};
+    for (const item of items) {
+      const v = value(item.id), card = $('card-' + item.id);
+      card.classList.toggle('done', v !== null);
+      card.querySelectorAll('.step').forEach(b => {const p = +b.dataset.p; b.setAttribute('aria-pressed', String(v === p)); b.disabled = !ready || blocked;});
+      card.querySelector('.result').innerHTML = resultHtml(item);
+      const show = item.tab === tab && passes(item);
+      card.hidden = !show; visible += Number(show);
+      const s = sums[item.tab] || (sums[item.tab] = {d: 0, n: 0}); s.n++; if (v !== null) s.d++;
+    }
+    $('picked').textContent = 'Отмечено: ' + TABS.filter(t => DECIDE.includes(t.id)).map(t => `${t.short} ${sums[t.id]?.d || 0} из ${sums[t.id]?.n || 0}`).join(' · ');
+    $('shown').textContent = 'Показано: ' + models(visible);
+    const isSum = tab === 'sum';
+    $('summary').hidden = !isSum; $('note').hidden = isSum; $('filters').hidden = isSum; $('bulk').hidden = isSum;
+    $('empty').hidden = isSum || !!visible;
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    const t = TABS.find(x => x.id === tab);
+    $('note').innerHTML = t.note.map(p => `<p>${p}</p>`).join('') + '<p>Пунктиром обведено моё предложение. Нажмите нужный процент, выбор сохраняется сразу и виден на других устройствах. Скидка считается от обычной цены. Сама страница цены в МойСкладе не меняет.</p>';
+    $('filters').innerHTML = FILTERS.map(f => `<button class="chip" data-f="${f[0]}" aria-pressed="${filter[tab] === f[0]}">${esc(f[1])}</button>`).join('');
+    $('accept').disabled = !ready || blocked;
+  }
+  async function request(method, query, body) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 18000);
+    try {
+      const r = await fetch(CONFIG.url + '/rest/v1/orders?' + new URLSearchParams(query), {
+        method, headers: {apikey: CONFIG.key, Authorization: 'Bearer ' + CONFIG.key, 'Content-Type': 'application/json', Prefer: 'return=representation'},
+        body: body === undefined ? undefined : JSON.stringify(body), signal: ctrl.signal, cache: 'no-store'});
+      if (!r.ok) throw new Error('Не удалось связаться с общим списком');
+      return await r.json();
+    } finally {clearTimeout(timer);}
+  }
+  function validate(row) {
+    if (!row || row.id !== CONFIG.progress_id || row.status !== 'draft' || row.meta?.kind !== 'markdown_plan_v1' || row.meta?.fingerprint !== PACKAGE.fingerprint) {
+      blocked = true; throw new Error('Список обновился. Нужна актуальная ссылка.');
+    }
+    const c = row.meta.choices || {};
+    if (Array.isArray(c) || typeof c !== 'object' || Object.values(c).some(v => !STEPS.includes(v))) {blocked = true; throw new Error('Не удалось прочитать выбор. Сохранение остановлено.');}
+    return row;
+  }
+  async function read() {
+    const rows = await request('GET', {id: 'eq.' + CONFIG.progress_id, select: 'id,status,meta,updated_at'});
+    if (rows.length !== 1) throw new Error('Общий список пока недоступен');
+    return validate(rows[0]);
+  }
+  function accept(row) {chosen = {...row.meta.choices}; ready = true; persist(); draw();}
+  async function sync() {
+    if (working || blocked) return;
+    working = true;
+    try {
+      let row = await read(); accept(row);
+      for (let attempt = 0; Object.keys(pending).length && attempt < 5; attempt++) {
+        status('Сохраняем…');
+        const sent = JSON.parse(JSON.stringify(pending)), c = {...row.meta.choices};
+        for (const [id, edit] of Object.entries(sent)) { if (edit.value === null) delete c[id]; else c[id] = edit.value; }
+        const updated = new Date(Math.max(Date.now(), Date.parse(row.updated_at) + 1)).toISOString();
+        const result = await request('PATCH', {id: 'eq.' + CONFIG.progress_id, status: 'eq.draft', updated_at: 'eq.' + row.updated_at},
+          {meta: {...row.meta, choices: c}, updated_at: updated});
+        if (!result.length) {row = await read(); accept(row); continue;}
+        validate(result[0]);
+        row = await read();
+        for (const [id, edit] of Object.entries(sent)) {
+          const got = id in row.meta.choices ? row.meta.choices[id] : null;
+          if (got === edit.value && JSON.stringify(pending[id]) === JSON.stringify(edit)) delete pending[id];
+        }
+        accept(row);
+      }
+      if (Object.keys(pending).length) throw new Error('Есть несохранённый выбор');
+      status('Выбор сохранён');
+    } catch (error) {
+      persist();
+      status(blocked ? error.message : Object.keys(pending).length ? 'Не сохранено · копия на устройстве' : 'Не удалось загрузить выбор', true);
+      draw();
+    } finally {working = false;}
+  }
+  function set(id, v) {
+    if (!ids.has(id) || !ready || blocked) return;
+    pending[id] = {value: v};
+  }
+  const tag = t => `<span class="tag ${t[0]}">${esc(t[1])}</span>`;
+  const SN = {m: 'Москва', c: 'ЦУМ', a: 'Аружан', w: 'склад'};
+  function tagsOf(i) {
+    const t = [];
+    if (i.hit) t.push(['cold', 'хит зимы']);
+    if (i.cur_pct) t.push(['bad', 'уже −' + i.cur_pct + '%']); else t.push(['', 'полная цена']);
+    if (i.rec) t.push(['warn', 'предлагаю −' + i.rec + '%']);
+    else if (i.next) t.push(['warn', 'если не пойдёт, 12 января −' + i.next + '%']);
+    if (i.ad) t.push(['', 'сейчас в рекламе']);
+    return t.map(tag).join('');
+  }
+  const MON = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+  function chart(i) {
+    const mx = Math.max(1, ...i.mon);
+    return `<div class="chart"><div class="cap">Продано по месяцам 2026 года (платные, декабрь по 21.12)</div><div class="bars">${i.mon.map((v, k) => `<div class="bar${k >= 9 || k < 2 ? ' sp' : ''}"><em>${v || ''}</em><i style="height:${Math.round(100 * v / mx)}%"></i></div>`).join('')}</div><div class="mon">${MON.map(m => `<span>${m}</span>`).join('')}</div></div>`;
+  }
+  function card(i) {
+    const line = o => ['m', 'c', 'a', 'w'].filter(k => o[k]).map(k => SN[k] + ' ' + o[k]).join(', ');
+    const price = i.cur_pct ? `<b>${n0(i.now)} ₸</b> (обычная ${n0(i.reg)}, уже −${i.cur_pct}%)` : `<b>${n0(i.now)} ₸</b>`;
+    const steps = STEPS.map(p => `<button class="step${p === i.rec ? ' rec' : ''}${i.low.includes(p) ? ' low' : ''}" data-id="${esc(i.id)}" data-p="${p}" aria-pressed="false">${p ? '−' + p + '%' : 'Не трогать'}</button>`).join('');
+    return `<article class="card" id="card-${esc(i.id)}" hidden>
+      <button class="ph none" data-photo="${esc(i.id)}" aria-label="Увеличить фото"><img data-a="${esc(i.ph)}" alt="" loading="lazy"></button>
+      <div><div class="t">${esc(i.n)}</div><div class="a"><span>арт. ${esc(i.a)}</span></div><div class="tags">${tagsOf(i)}</div></div>
+      <div class="facts">
+        <div>Остаток <b>${pairs(i.q)}</b><br>${esc(line(i.st))}</div>
+        <div>Размеры<br><b>${esc(i.sizes)}</b></div>
+        <div>Продано: 7 дн <b>${i.p7}</b> · 14 дн <b>${i.p14}</b> · 30 дн <b>${i.p30}</b>${i.g30 ? `<br>Подарком за 30 дн <b>${i.g30}</b>` : ''}</div>
+        <div>Кто продал за 30 дн<br><b>${esc(line(i.s30) || 'никто')}</b></div>
+        <div>Цена сейчас ${price}</div>
+        <div>${i.last ? `Последний приход <b>${fmtd(i.last)}</b>, ${pairs(i.last_qty)}` : 'Прихода в базе нет'}</div>
+      </div>
+      ${chart(i)}
+      <div class="pick"><div class="steps">${steps}</div><div class="result"></div></div>
+    </article>`;
+  }
+  const WL = ['26.10','02.11','09.11','16.11','23.11','30.11','07.12','14.12','21.12','28.12','04.01','11.01','18.01','25.01','01.02'];
+  const WD = [[[117,232,173,134,132,99,78,85,86,80,66,78,55,41,16],'var(--muted)',2,'5 5'],[[75,153,90,56,72,77,121,67,52,38,14,16,20,6,8],'var(--muted)',2,''],[[167,135,277,198,190,251,154,124],'var(--accent)',4,'']];
+  function drawWeeks() {
+    const s = $('weeks'), W = s.clientWidth, H = 240, l = 30, rr = 8, t = 16, b = 24; if (!W) return;
+    const x = i => l + i * (W - l - rr) / 14, y = v => H - b - v * (H - b - t) / 290, st = W < 560 ? 4 : 2;
+    let o = [0, 100, 200].map(v => `<line x1="${l}" x2="${W - rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v) + 4}">${v}</text>`).join('');
+    WL.forEach((d, i) => { if (i % st === 0) o += `<text x="${x(i)}" y="${H - 4}" text-anchor="${i === 14 ? 'end' : i ? 'middle' : 'start'}">${d}</text>`; });
+    WD.forEach(([v, c, w, q]) => { o += `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${q}" stroke-linejoin="round" points="${v.map((a, i) => x(i) + ',' + y(a)).join(' ')}"/>`; });
+    o += `<text x="${x(7) + 8}" y="${y(140)}" font-weight="700">эта зима: 124</text><text x="${x(11)}" y="${y(78) - 9}" text-anchor="middle">2024/25: 78</text><text x="${x(11) + 4}" y="${y(16) - 8}" text-anchor="middle">2025/26: 16</text>`;
+    s.innerHTML = o;
+  }
+  function summary() {
+    const kpi = (b, s) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`, all = items.reduce((a, i) => a + i.q, 0), disc = items.filter(i => i.cur_pct).reduce((a, i) => a + i.q, 0);
+    const now = cnt('now'), v0 = now.reduce((a, i) => a + i.now * i.q, 0), v1 = now.reduce((a, i) => a + priceAt(i, 20) * i.q, 0), mln = v => (v / 1e6).toFixed(1).replace('.', ',');
+    $('summary').innerHTML = `<h2>Что предлагаю</h2><ol class="pts">
+      <li><b>2 января вечером: −20% на ${models(now.length)}, ${pairs(qs('now'))}.</b> Это зима, которая ещё стоит по полной цене. По ценам ${mln(v0)} → ${mln(v1)} млн ₸.</li>
+      <li><b>12 января: проверить ${models(cnt('later').length)}, ${pairs(qs('later'))}.</b> Скидка на них уже есть, но идут медленно. Сейчас цену не меняем.</li>
+      <li><b>Остальные не трогать:</b> ${models(cnt('keep').length + cnt('tail').length)}, ${pairs(qs('keep') + qs('tail'))}.</li></ol>
+      <div class="kpis">${kpi(pairs(all), 'зимы осталось')}${kpi(pairs(disc), 'из них уже со скидкой')}${kpi(pairs(items.reduce((a, i) => a + i.p7, 0)), 'продано за 7 дней')}${kpi(pairs(items.reduce((a, i) => a + i.p30, 0)), 'этих моделей продано за 30 дней')}</div>
+      <h2>Продажи зимы по неделям</h2>
+      <div class="grp g3"><div class="ln">Платных пар в неделю, вся сеть. Толстая линия: эта зима, сплошная тонкая: прошлая, пунктир: позапрошлая.</div><svg id="weeks" role="img" aria-label="Продажи зимней обуви по неделям за три зимы"></svg></div>
+      <ol class="pts">
+      <li><b>Прошлой зимой в январе цену не снижали:</b> продали 78 пар против 333 в декабре. Позапрошлой с 13 января цену снизили почти вдвое: 275 пар против 402. Это всего два сезона, гарантии нет.</li>
+      <li><b>До праздников цену оставляем.</b> 14.12 вам писали, что скидку выгоднее поставить до 20 декабря. Перепроверили, не подтвердилось: после скидки 19.11 медленные модели прибавили с 10 до 31 пары за 12 дней, но такие же без скидки тоже прибавили, с 18 до 51.</li>
+      <li><b>−50% сейчас не предлагаю.</b> Пока идёт 1+1=3, две пары за полцены почти не окупают третью в подарок.</li></ol>`;
+    drawWeeks(); new ResizeObserver(drawWeeks).observe($('weeks'));
+  }
+  summary();
+  $('tabs').innerHTML = TABS.map(t => `<button class="tab" role="tab" data-tab="${t.id}">${esc(t.title)} <span>${t.id === 'sum' ? '' : items.filter(i => i.tab === t.id).length}</span></button>`).join('');
+  $('list').innerHTML = items.map(card).join('');
+  $('foot').textContent = 'Остатки и цены МойСклада на 22.12, продажи по 21.12 включительно. Подарки акции в продажи не входят. Серии разных поставщиков и (B) считаются отдельными моделями. Перед сменой цен остатки пересчитаем заново.';
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('.step');
+    if (b) {
+      const id = b.dataset.id, p = +b.dataset.p;
+      set(id, value(id) === p ? null : p); persist(); draw(); status('Сохраняем…'); sync(); return;
+    }
+    const a = e.target.closest('[data-photo]')?.dataset.photo; const ph = a && byId[a]?.ph; if (!ph || !PHOTOS[ph]) return;
+    $('large-photo').src = 'data:image/jpeg;base64,' + PHOTOS[ph]; $('photo-label').textContent = byId[a]?.n + ' · арт. ' + (byId[a]?.a || '—'); $('photo-dialog').showModal();
+  });
+  $('close-photo').onclick = () => $('photo-dialog').close();
+  $('photo-dialog').onclick = e => {if (e.target === $('photo-dialog')) $('photo-dialog').close();};
+  $('tabs').addEventListener('click', e => {const t = e.target.closest('[data-tab]')?.dataset.tab; if (!t) return; tab = t; persist(); draw(); if (t === 'sum') drawWeeks(); window.scrollTo({top: 0});});
+  $('filters').addEventListener('click', e => {const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; filter[tab] = f; draw();});
+  $('accept').onclick = () => {for (const i of items) if (i.tab === tab && passes(i) && value(i.id) === null) set(i.id, i.rec); persist(); draw(); status('Сохраняем…'); sync();};
+  $('retry').onclick = sync;
+  window.addEventListener('online', sync);
+  window.addEventListener('beforeunload', e => {if (Object.keys(pending).length) {e.preventDefault(); e.returnValue = '';}});
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) sync();});
+  setInterval(() => {if (!document.hidden) sync();}, 20000);
+  draw(); sync();
+  fetch(CONFIG.photos, {cache: 'force-cache'}).then(r => r.ok ? r.json() : {}).then(p => {
+    PHOTOS = p;
+    document.querySelectorAll('img[data-a]').forEach(img => {const b = p[img.dataset.a]; if (b) {img.src = 'data:image/jpeg;base64,' + b; img.parentElement.classList.remove('none');}});
+  }).catch(() => {});
+})();
+</script></body></html>
