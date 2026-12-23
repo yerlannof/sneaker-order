@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Статистики постов — GAME OVER</title>
+<title>Статистики недели — GAME OVER</title>
+<meta name="robots" content="noindex">
 <style>
 :root{
   --surface:#1a1a19; --page:#0d0d0d;
@@ -31,6 +32,9 @@ header .sub{color:var(--muted);font-size:12.5px;margin-top:3px}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid;margin-top:8px}
 .action{font-size:12px;color:var(--ink2);margin-top:7px;min-height:2.2em}
 .stale{font-size:11px;color:var(--warn);margin-top:4px}
+.yoy{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.note{font-size:11.5px;color:var(--muted);margin-top:4px}
+#old{background:#3a2c0b;border:1px solid var(--warn);border-radius:8px;padding:10px 14px;margin-top:14px;display:none}
 .plot{position:relative;margin-top:8px}
 svg{display:block;width:100%;height:auto}
 .tip{position:absolute;pointer-events:none;background:#0d0d0dee;border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12px;display:none;z-index:5;white-space:nowrap}
@@ -50,18 +54,20 @@ footer b{color:var(--ink2);font-weight:600}
 </head>
 <body>
 <header>
-  <h1>📊 Статистики постов</h1>
+  <h1>📊 Статистики недели</h1>
   <div class="sub" id="subtitle">загрузка…</div>
 </header>
 <div id="err"></div>
+<div id="old"></div>
 <main id="main"></main>
 <footer>
-  <b>Как читать.</b> Неделя закрывается в четверг 14:00. График — 12 недель (плюс 3 серые контекстные),
-  масштаб сетки — (max−min за 12 нед)/10. Состояние считается автоматом по тренду
-  (сглаживание 2 нед; вверх — на 1 состояние за шаг, вниз — сразу):
-  ⚫ Несуществование → 🔴 Опасность → 🟠 ЧП → 🟢 Норма → 💚 Изобилие → 🟣 Могущество.
-  Под состоянием — рекомендованное действие. Для «перевёрнутых» статистик (возвраты, висяки,
-  оборачиваемость) меньше = лучше, автомат это учитывает.
+  <b>Как читать.</b> Неделя закрывается в четверг в 14:00. На графике 12 недель, серым ещё 3 до них.
+  Посетители, конверсия, онлайн и повторные покупки считаются за полные дни с четверга по среду.<br>
+  <b>Состояние</b> ставится само: упало больше чем вдвое ⚫, упало на четверть или падает вторую неделю подряд 🔴,
+  упало слабее или стоит на месте 🟠, растёт 🟢, резко выросло 💚, держит новый максимум 🟣.
+  Вниз состояние меняется сразу, вверх на одну ступень в неделю. Где меньше значит лучше (запас, нехватка размеров), всё наоборот.<br>
+  <b>Сезон.</b> После декабря продажи падают каждый год, поэтому «Опасность» зимой сначала сверяют с прошлым годом.
+  Счётчик посетителей в отчётах есть только с июля 2026, для него сравнения пока нет.
 </footer>
 <script>
 const SUPABASE_URL = 'https://pfnmrjbnvczymflvuvsc.supabase.co';
@@ -83,7 +89,7 @@ const STATES = [
    action:'Закрепи: опиши, что работает на посту, готовь передачу.'},
 ];
 
-// ── конечный автомат состояний (ФУНДАМЕНТ_УПРАВЛЕНИЯ.md, калибруемо) ──
+// ── конечный автомат состояний (ФУНДАМЕНТ_УПРАВЛЕНИЯ.md; то же в scripts/utils/metrics.py, сверяет tests/test_stats_page.py) ──
 function slope6(sm){ // линрегрессия последних 6 сглаженных точек → прогноз последней
   const w = sm.slice(-6), n = w.length;
   if (n < 2) return {pred: w[n-1] ?? 0, up: false};
@@ -104,8 +110,8 @@ function rawState(hist){
   const fall2 = m >= 3 && sm[m-1] < sm[m-2] && sm[m-2] < sm[m-3];
   const t = slope6(sm);
   const dev = t.pred !== 0 ? (last-t.pred)/Math.abs(t.pred) : 0;
-  if (fall2 || dev <= -0.25) return 1;                           // Опасность
-  if (delta > -0.10 && delta <= 0) return 2;                     // ЧП
+  if (fall2 || dev <= -0.25 || delta <= -0.25) return 1;         // Опасность
+  if (delta <= 0) return 2;                                      // ЧП (спад до четверти не может быть «Нормой»)
   const isMax = last >= Math.max(...hist);
   const grow3 = m >= 4 && sm[m-1] >= sm[m-2] && sm[m-2] >= sm[m-3];
   if (isMax && grow3 && n >= 6 && t.up) return 5;                // Могущество
@@ -127,6 +133,7 @@ function assignStates(values, direction){ // вся серия хронолог�
 const fmt = (x, unit) => {
   if (unit && unit.includes('₸') && Math.abs(x) >= 1e6) return (x/1e6).toFixed(1).replace('.',',') + 'М';
   if (unit && unit.includes('₸') && Math.abs(x) >= 1e3) return Math.round(x).toLocaleString('ru-RU');
+  if (unit === 'чел/день') return Math.round(x).toString();
   if (unit === 'нед') return x.toFixed(1).replace('.',',');
   if (Math.abs(x) >= 1e3) return Math.round(x).toLocaleString('ru-RU');
   return (Math.round(x*10)/10).toString().replace('.',',');
@@ -137,8 +144,19 @@ const weekLabel = iso => { // неделя, ЗАКРЫТАЯ в чт iso+7д
   return 'ЧТ ' + String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0');
 };
 
+const NOTES = {
+  conversion_moscow: 'С 1 декабря в чеки входит онлайн, с ноябрём напрямую не сравнивать.',
+  conversion_tsum: 'С 1 декабря в чеки входит онлайн, с ноябрём напрямую не сравнивать.',
+  conversion_aruzhan: 'Счётчик в отчётах с 1 декабря, история копится.',
+  visitors_aruzhan: 'Счётчик в отчётах с 1 декабря, история копится.',
+  online_revenue: 'До декабря касса «Онлайн», с 1 декабря строка «онлайн» в вечерних отчётах магазинов. Поэтому с ноябрём и прошлым годом сравнение примерное.',
+  lost_pairs: 'Оценка за последние 30 дней в пересчёте на неделю.',
+  repeat_share: 'Номера массово записываем с октября, поэтому доля пока занижена. Состояние включим, когда база наберётся.',
+};
+const shiftDays = (iso, d) => { const t = new Date(iso + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0,10); };
+
 // ── карточка ──
-function card(stat, rows){
+function card(stat, rows, lastYear){
   const el = document.createElement('div'); el.className = 'card';
   const label = document.createElement('div'); label.className = 'label';
   label.textContent = stat.name; el.appendChild(label);
@@ -165,16 +183,22 @@ function card(stat, rows){
     vrow.appendChild(delta);
   }
   el.appendChild(vrow);
+  if (lastYear){
+    const y = document.createElement('div'); y.className = 'yoy';
+    const p = Math.round((cur - lastYear)/Math.abs(lastYear)*100);
+    y.textContent = `год назад ${fmt(lastYear, stat.unit)} (${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(p)}%)`;
+    el.appendChild(y);
+  }
 
   const states = assignStates(vals, stat.direction);
   const st = STATES[states[n-1]];
   if (stat.direction !== 'context'){
     const chip = document.createElement('span'); chip.className = 'chip';
-    chip.style.borderColor = st.color;
-    chip.textContent = st.emoji + ' ' + st.label;
+    chip.style.borderColor = n < 3 ? 'var(--baseline)' : st.color;
+    chip.textContent = n < 3 ? '⚪ история копится' : st.emoji + ' ' + st.label;
     el.appendChild(chip);
     const act = document.createElement('div'); act.className = 'action';
-    act.textContent = n < 3 ? `Копим историю: ${n} из 3 недель — состояние присвоится дальше.` : st.action;
+    act.textContent = n < 3 ? `Есть ${n} из 3 недель, состояние появится дальше.` : st.action;
     el.appendChild(act);
   } else {
     const chip = document.createElement('span'); chip.className = 'chip';
@@ -182,8 +206,11 @@ function card(stat, rows){
     chip.textContent = '⚪ справочная';
     el.appendChild(chip);
     const act = document.createElement('div'); act.className = 'action';
-    act.textContent = 'Без светофора: контекст для решений по рекламе.';
+    act.textContent = 'Без состояния, для справки.';
     el.appendChild(act);
+  }
+  if (NOTES[stat.id]){
+    const nt = document.createElement('div'); nt.className = 'note'; nt.textContent = NOTES[stat.id]; el.appendChild(nt);
   }
   if (window.LAST_CLOSED && weeks[n-1] < window.LAST_CLOSED){
     const stale = document.createElement('div'); stale.className = 'stale';
@@ -319,16 +346,24 @@ async function main(){
   try{
     const [regR, serR] = await Promise.all([
       fetch(SUPABASE_URL + '/rest/v1/stats_registry?active=eq.true&order=sort', {headers:H}),
-      fetch(SUPABASE_URL + '/rest/v1/stats_weekly?order=week_start&limit=10000', {headers:H}),
+      // свежие первыми: база отдаёт не больше 1000 строк за раз
+      fetch(SUPABASE_URL + '/rest/v1/stats_weekly?order=week_start.desc&limit=1000&week_start=gte.' + shiftDays(new Date().toISOString().slice(0,10), -500), {headers:H}),
     ]);
     if (!regR.ok || !serR.ok) throw new Error('Supabase: ' + regR.status + '/' + serR.status);
-    const reg = await regR.json(), series = await serR.json();
+    const reg = await regR.json(), all = (await serR.json()).reverse();
+    const shown = new Set(reg.map(s => s.id)), series = all.filter(r => shown.has(r.stat_id));
     const byStat = {};
     series.forEach(r => (byStat[r.stat_id] = byStat[r.stat_id] || []).push(r));
     const allWeeks = [...new Set(series.map(r=>r.week_start))].sort();
     window.LAST_CLOSED = allWeeks[allWeeks.length-1];
     document.getElementById('subtitle').textContent =
-      'неделя закрыта ' + weekLabel(window.LAST_CLOSED) + ' 14:00 · 12 недель + 3 контекстных · обновляется каждый четверг';
+      'неделя закрыта ' + weekLabel(window.LAST_CLOSED) + ' в 14:00 · обновляется по четвергам';
+    const age = (Date.now() - new Date(shiftDays(window.LAST_CLOSED, 7) + 'T14:00:00+05:00')) / 864e5;
+    if (age > 9){ // сборщик не запускали: молча старые цифры не показываем
+      const o = document.getElementById('old'); o.style.display = 'block';
+      o.textContent = '⏳ Цифры устарели: последняя неделя закрыта ' + weekLabel(window.LAST_CLOSED) + '. Решения по ним не принимать.';
+    }
+    const from = shiftDays(window.LAST_CLOSED, -7*14);
 
     const mainEl = document.getElementById('main');
     const groups = [];
@@ -340,12 +375,14 @@ async function main(){
     groups.forEach(g => {
       const h = document.createElement('div'); h.className = 'grouph';
       const r = document.createElement('div'); r.className = 'role'; r.textContent = g.role;
-      const v = document.createElement('div'); v.className = 'vfp'; v.textContent = 'Продукт поста: ' + (g.vfp || '—');
+      const v = document.createElement('div'); v.className = 'vfp'; v.textContent = 'Что по ней решать: ' + (g.vfp || '—');
       h.append(r, v); mainEl.appendChild(h);
       const grid = document.createElement('div'); grid.className = 'grid';
       g.stats.forEach(s => {
-        const rows = (byStat[s.id] || []).slice(-15);
-        if (rows.length) grid.appendChild(card(s, rows));
+        const mine = byStat[s.id] || [], rows = mine.filter(r => r.week_start >= from);
+        if (!rows.length) return;
+        const past = mine.find(r => r.week_start === shiftDays(rows[rows.length-1].week_start, -364));
+        grid.appendChild(card(s, rows, past && past.value));
       });
       mainEl.appendChild(grid);
     });
