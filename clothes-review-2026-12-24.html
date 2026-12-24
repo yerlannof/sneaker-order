@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Одежда без скидки: что решаем</title>
+<style>
+/* Телефон в первую очередь: липкая шапка (статус сохранения, вкладки), ниже карточки «фото — факты — почему — кнопки скидки». Без внешних шрифтов и скриптов. */
+:root{--bg:#F3F5F6;--surface:#FFFFFF;--sunk:#E9EDF0;--ink:#16212B;--muted:#5A6874;--line:#D8DFE4;--accent:#0B6B6B;--accent-soft:#DCEDED;
+--good:#1B7A4B;--good-soft:#DFF1E7;--warn:#A86200;--warn-soft:#FBEBCF;--bad:#B03327;--bad-soft:#F8E0DC;--cold:#2A5FB0;--cold-soft:#DEE8F8;--bar:#9FB4C0;--bar-hi:#0B6B6B;
+--text:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#10171D;--surface:#182129;--sunk:#202B34;--ink:#E7EDF1;--muted:#97A5B0;--line:#2C3944;--accent:#4FC2BE;--accent-soft:#17383A;
+--good:#5CC98F;--good-soft:#173527;--warn:#E5A84A;--warn-soft:#3A2C12;--bad:#F0867A;--bad-soft:#3D1D19;--cold:#7FB0F5;--cold-soft:#1B2C47;--bar:#4A5D6A;--bar-hi:#4FC2BE;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.45;padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+b,.n{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+.in{max-width:860px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1{font-size:20px;line-height:1.15;margin:0;font-weight:750}
+#sync{font-size:12.5px;color:var(--good);text-align:right;flex:0 0 auto}
+#sync.error{color:var(--bad)}
+#retry{font:inherit;font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+#picked{font-size:13px;color:var(--muted);margin:3px 0 8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:inherit;font-size:14.5px;font-weight:600;white-space:nowrap;padding:9px 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab span{font-weight:500;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:12px max(14px,env(safe-area-inset-right,0px)) 80px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px}
+.note{background:var(--accent-soft);border-radius:12px;padding:11px 13px;font-size:14px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bulk button{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.bulk span{font-size:13px;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.card.done{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ph{padding:0;border:0;background:#fff;border-radius:10px;width:112px;height:112px;overflow:hidden;cursor:zoom-in;display:block}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.none{background:var(--sunk);cursor:default}
+.t{font-weight:650;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+.a{color:var(--muted);font-size:12.5px;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.a a{color:var(--accent);text-decoration:none;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.cold{background:var(--cold-soft);color:var(--cold)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.facts div{min-width:0}
+.facts b{color:var(--ink);font-weight:600}
+.chart{grid-column:1/-1}
+.chart .cap{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:58px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bar i{display:block;width:100%;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px}
+.bar.sp i{background:var(--bar-hi)}
+.bar em{font-style:normal;font-size:10.5px;color:var(--ink);line-height:1.2}
+.bar{position:relative}.bar s{position:absolute;top:-4px;bottom:0;width:2px;margin-left:-1px;background:var(--warn);text-decoration:none}
+.arr{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:10.5px;color:var(--warn);font-weight:700;min-height:14px;position:relative}.arr span{position:relative;height:14px}.arr b{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.chart .cap s{display:inline-block;width:2px;height:11px;background:var(--warn);vertical-align:-1px;margin:0 3px}
+.mon{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:10.5px;color:var(--muted);text-align:center}
+.why{grid-column:1/-1;font-size:13.5px;background:var(--sunk);border-radius:10px;padding:8px 10px}
+.why b{color:var(--ink)}
+.why ul{margin:4px 0 0;padding-left:18px}
+.pick{grid-column:1/-1;border-top:1px solid var(--line);margin:2px -10px -10px;padding:10px 12px 12px;border-radius:0 0 13px 13px}
+.card.done .pick{background:var(--accent-soft)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{font:inherit;font-size:14px;font-weight:600;min-width:52px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;position:relative}
+.step.rec{border:2px dashed var(--accent)}
+.step[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.low{color:var(--bad)}
+.step[aria-pressed="true"].low{background:var(--bad);border-color:var(--bad);color:#fff}
+.step:disabled{opacity:.5;cursor:default}
+.result{font-size:13.5px;margin-top:7px;color:var(--muted)}
+.result b{color:var(--ink)}
+.result .bad{color:var(--bad);font-weight:600}
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum h2{font-size:16px;margin:6px 0 0}
+.pts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.kpi b{display:block;font-size:19px;line-height:1.2}.kpi span{font-size:12.5px;color:var(--muted)}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.grp .gt{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--ink);font-weight:650;font-size:15px}
+.grp .gt span{font-weight:600;font-size:13px;white-space:nowrap}
+.grp b{color:var(--ink);font-weight:600}
+.grp .ln{margin-top:4px}
+.meter{height:7px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-top:7px;display:flex}
+.meter i{display:block;height:100%}.meter .d{background:var(--warn)}.meter .r{background:var(--bad)}
+.wk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wk .cap{font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.wk .bars{grid-template-columns:repeat(12,1fr);height:46px}
+.wk .mon{grid-template-columns:repeat(12,1fr)}
+.legend{font-size:12.5px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 10px}
+.only{margin-top:5px;font-size:14px;font-weight:650;color:var(--cold)}
+.tbl{display:grid;gap:3px 10px;font-size:13.5px;color:var(--muted);align-items:baseline}
+.tbl b{color:var(--ink);font-weight:600}.tbl .h{font-size:12px}.tbl .r{text-align:right}
+.tbl.c4{grid-template-columns:minmax(46px,auto) repeat(3,minmax(0,1fr))}
+.tbl.c5{grid-template-columns:minmax(64px,auto) repeat(4,minmax(0,1fr))}
+.tbl .hot{color:var(--bad);font-weight:600}.tbl .cool{color:var(--good);font-weight:600}
+#empty{color:var(--muted);text-align:center;padding:30px 0}
+dialog{border:0;border-radius:16px;padding:14px;max-width:min(92vw,520px);background:#fff;color:#15202A}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{width:100%;display:block;border-radius:10px}
+dialog p{margin:8px 0 0;font-size:14px;text-align:center}
+#close-photo{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(21,32,42,.75);color:#fff;font-size:16px;cursor:pointer}
+.foot{color:var(--muted);font-size:12.5px;padding-top:8px}
+@media (max-width:420px){.card{grid-template-columns:92px minmax(0,1fr)}.ph{width:92px;height:92px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.g3 svg{display:block;width:100%;height:240px;margin-top:6px}.g3 text{font-size:12px;fill:var(--ink)}
+.head h1{flex:1 1 auto}
+.why{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
+</style></head>
+<body>
+<div class="top"><div class="in">
+  <div class="head"><h1>Одежда без скидки: что решаем</h1><span id="sync" role="status">Загружаем выбор…</span></div>
+  <button id="retry" hidden>Повторить</button>
+  <p id="picked"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></div>
+<main>
+  <div class="sum" id="summary" hidden></div>
+  <div class="note" id="note"></div>
+  <div class="chips" id="filters"></div>
+  <div class="bulk" id="bulk"><button id="accept">Согласиться с предложением на показанных</button><span id="shown"></span></div>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+  <p id="empty" hidden>По этому фильтру моделей нет.</p>
+  <p class="foot" id="foot"></p>
+</main>
+<dialog id="photo-dialog"><button id="close-photo" aria-label="Закрыть фото">✕</button><img id="large-photo" alt=""><p id="photo-label"></p></dialog>
+<script>const PACKAGE={"items":[{"id":"m27a01dbd84","a":"400505","n":"Куртка пуховик Nike Nocta Black S","sn":"Nocta","why":"За 30 дней продано 3, за последнюю неделю ни одной. При таком темпе до конца февраля уйдёт около 4 из 8.","tab":"warm","q":8,"st":{"m":7,"c":1,"a":0,"w":0},"sizes":"M L×4 XL 2XL×2","p7":0,"p14":1,"p30":3,"g30":0,"s30":{"m":2,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,5,3],"hi":[0,1,11],"last":"2026-10-21","last_qty":16,"now":39900.0,"reg":39900.0,"cur_pct":0,"next":0,"rec":20,"low":[],"ph":"m27a01dbd84"},{"id":"mce6c0c3e7e","a":"ZZKC2835","n":"Куртка Adidas с 3 полосами (ZZKC2835) (Бежевый)","sn":"Adidas бежевая","why":"За месяц не продали ни одной.","tab":"warm","q":4,"st":{"m":3,"c":1,"a":0,"w":0},"sizes":"S M×2 XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,11,1,0,0,0,0,4,1,1,0],"hi":[0,1,11],"last":"2026-09-01","last_qty":10,"now":19900.0,"reg":19900.0,"cur_pct":0,"next":0,"rec":30,"low":[],"ph":"mce6c0c3e7e"},{"id":"m978aec0a63","a":"ZZKC2835","n":"Куртка Adidas с 3 полосами (ZZKC2835) (Чёрный)","sn":"Adidas чёрная","why":"За месяц не продали ни одной.","tab":"warm","q":3,"st":{"m":1,"c":2,"a":0,"w":0},"sizes":"S L XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,6,5,0,1,0,0,0,10,2,0,0],"hi":[0,1,11],"last":"2026-09-01","last_qty":10,"now":19900.0,"reg":19900.0,"cur_pct":0,"next":0,"rec":30,"low":[],"ph":"m978aec0a63"},{"id":"mbeba9067d9","a":"600194","n":"Куртка дутая стойка планка кнопки KIT (Чёрный)","sn":"","why":"","tab":"warm","q":8,"st":{"m":4,"c":3,"a":1,"w":0},"sizes":"2XL×5 4XL×3","p7":1,"p14":3,"p30":4,"g30":1,"s30":{"m":3,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,6,2,3],"hi":[0,1,11],"last":"2026-11-20","last_qty":11,"now":20900.0,"reg":20900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mbeba9067d9"},{"id":"me799c7c720","a":"600089","n":"Куртка пуховик стойка мех KIT (Коричневый)","sn":"","why":"","tab":"warm","q":8,"st":{"m":7,"c":1,"a":0,"w":0},"sizes":"L×4 2XL×2 3XL×2","p7":1,"p14":3,"p30":3,"g30":5,"s30":{"m":2,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,2,4,3],"hi":[0,1,11],"last":"2026-10-07","last_qty":12,"now":19900.0,"reg":19900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"me799c7c720"},{"id":"m4882e6406e","a":"600187","n":"Куртка дутая стойка вельветовые вставки KIT (Молочный/Серо-зелёный)","sn":"","why":"","tab":"warm","q":3,"st":{"m":2,"c":1,"a":0,"w":0},"sizes":"L XL 2XL","p7":0,"p14":1,"p30":1,"g30":1,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,1],"hi":[0,1,11],"last":"2026-10-07","last_qty":6,"now":21900.0,"reg":21900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m4882e6406e"},{"id":"m851bc6ceb4","a":"600192","n":"Куртка дутая стойка вельветовые вставки KIT (Бежевый/Коричневый)","sn":"","why":"","tab":"warm","q":3,"st":{"m":2,"c":1,"a":0,"w":0},"sizes":"XL×2 2XL","p7":0,"p14":1,"p30":2,"g30":0,"s30":{"m":1,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,2,2,1],"hi":[0,1,11],"last":"2026-10-07","last_qty":9,"now":21900.0,"reg":21900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m851bc6ceb4"},{"id":"m9773be5d97","a":"600133","n":"Куртка дутая стойка без меха KIT (Белый)","sn":"","why":"","tab":"warm","q":3,"st":{"m":2,"c":0,"a":1,"w":0},"sizes":"L XL 3XL","p7":1,"p14":1,"p30":2,"g30":1,"s30":{"m":2,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,6,3,2],"hi":[0,1,11],"last":"2026-10-07","last_qty":9,"now":18900.0,"reg":18900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m9773be5d97"},{"id":"mfc18302964","a":"600181","n":"Куртка дутая капюшон планка кнопки KIT (Чёрный)","sn":"","why":"","tab":"warm","q":2,"st":{"m":2,"c":0,"a":0,"w":0},"sizes":"2XL×2","p7":1,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,4,1,1],"hi":[0,1,11],"last":"2026-10-07","last_qty":9,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mfc18302964"},{"id":"m7c9d62ece1","a":"ZZJC6717","n":"Куртка Adidas джинсовая с 3 полосами (ZZJC6717) (Чёрный)","sn":"","why":"","tab":"warm","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"M","p7":1,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,3,6,0,1,0,0,0,6,0,0,1],"hi":[0,1,11],"last":"2026-09-01","last_qty":10,"now":28900.0,"reg":28900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m7c9d62ece1"},{"id":"m623b2e3608","a":"600193","n":"Куртка дутая высокая стойка открытая молния KIT (Чёрный)","sn":"","why":"","tab":"warm","q":1,"st":{"m":0,"c":0,"a":1,"w":0},"sizes":"L","p7":0,"p14":0,"p30":1,"g30":1,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,6,1,0],"hi":[0,1,11],"last":"2026-10-07","last_qty":9,"now":21900.0,"reg":21900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m623b2e3608"},{"id":"m1fd48acef2","a":"600059","n":"Джинсы Dime багги KIT (Голубой)","sn":"","why":"","tab":"sell","q":35,"st":{"m":25,"c":8,"a":2,"w":0},"sizes":"S×9 M×13 L XL×9 2XL×3","p7":2,"p14":4,"p30":7,"g30":6,"s30":{"m":6,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,5,0,5,4,7],"hi":[2,3,4],"last":"2026-11-16","last_qty":45,"now":14900.0,"reg":14900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m1fd48acef2"},{"id":"me7b2072ad0","a":"600060","n":"Джинсы багги BigBoy нашивка KIT (Голубой)","sn":"","why":"","tab":"sell","q":34,"st":{"m":22,"c":12,"a":0,"w":0},"sizes":"S×6 M×5 L×3 XL×7 2XL×13","p7":1,"p14":4,"p30":7,"g30":1,"s30":{"m":6,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,6,2,4,6,5],"hi":[2,3,4],"last":"2026-11-16","last_qty":41,"now":14900.0,"reg":14900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"me7b2072ad0"},{"id":"m7705e8fd07","a":"600034","n":"Джинсы Dime багги KIT (Чёрный)","sn":"","why":"","tab":"sell","q":26,"st":{"m":13,"c":10,"a":3,"w":0},"sizes":"S×2 M×6 L×8 XL×9 2XL","p7":3,"p14":4,"p30":12,"g30":5,"s30":{"m":11,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,9,3,14,4,9],"hi":[2,3,4],"last":"2026-11-16","last_qty":40,"now":14900.0,"reg":14900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m7705e8fd07"},{"id":"m755395ae17","a":"600058","n":"Джинсы багги BigBoy нашивка KIT (Чёрный)","sn":"","why":"","tab":"sell","q":24,"st":{"m":14,"c":8,"a":2,"w":0},"sizes":"S×3 M×7 L×6 XL×6 2XL×2","p7":1,"p14":5,"p30":11,"g30":6,"s30":{"m":11,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,10,1,11,5,8],"hi":[2,3,4],"last":"2026-11-16","last_qty":40,"now":14900.0,"reg":14900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m755395ae17"},{"id":"md30391709b","a":"ZZ25001","n":"Брюки спортивные с кантами (ZZ25001) (Чёрный)","sn":"","why":"","tab":"sell","q":13,"st":{"m":5,"c":6,"a":2,"w":0},"sizes":"M×3 L×3 XL×6 2XL","p7":0,"p14":1,"p30":2,"g30":1,"s30":{"m":1,"c":0,"a":1},"mon":[0,1,6,5,3,0,1,1,2,2,3,1],"hi":[2,3,4],"last":"2026-09-01","last_qty":18,"now":19900.0,"reg":19900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"md30391709b"},{"id":"m00e564a394","a":"600198","n":"Худи глухое база карман кенгуру KIT (Синий)","sn":"","why":"","tab":"sell","q":6,"st":{"m":3,"c":3,"a":0,"w":0},"sizes":"L×2 XL×2 2XL×2","p7":0,"p14":2,"p30":3,"g30":0,"s30":{"m":3,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,2],"hi":[2,3,4],"last":"2026-11-06","last_qty":9,"now":11900.0,"reg":11900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m00e564a394"},{"id":"m07f7af4246","a":"400508","n":"Худи зип Nike Tech Fleece Black S","sn":"","why":"","tab":"sell","q":4,"st":{"m":4,"c":0,"a":0,"w":0},"sizes":"L 2XL 3XL 4XL","p7":0,"p14":1,"p30":4,"g30":2,"s30":{"m":2,"c":2,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,4,3],"hi":[2,3,4],"last":"2026-10-21","last_qty":15,"now":23900.0,"reg":23900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m07f7af4246"},{"id":"m0f45c1ca71","a":"600145","n":"Худи зип меланж карманы кенгуру KIT (Серый)","sn":"","why":"","tab":"sell","q":4,"st":{"m":2,"c":0,"a":2,"w":0},"sizes":"M L XL×2","p7":0,"p14":2,"p30":2,"g30":1,"s30":{"m":0,"c":0,"a":2},"mon":[0,0,0,0,0,0,0,0,2,0,0,2],"hi":[2,3,4],"last":"2026-09-14","last_qty":10,"now":13900.0,"reg":13900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m0f45c1ca71"},{"id":"mfabaada6f5","a":"ZZ25001","n":"Брюки спортивные с кантами (ZZ25001) (Серый)","sn":"","why":"","tab":"spring","q":8,"st":{"m":6,"c":1,"a":1,"w":0},"sizes":"M×5 L×3","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,1,1,2,0,1,1,3,1,0,1],"hi":[2,3,4],"last":"2026-09-01","last_qty":11,"now":19900.0,"reg":19900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mfabaada6f5"},{"id":"mf63c86a8af","a":"CNFTB","n":"Футболка базовая хлопок [CNFTB] (Белый)","sn":"","why":"","tab":"spring","q":8,"st":{"m":1,"c":4,"a":3,"w":0},"sizes":"2XL 3XL×4 4XL×3","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,3,4,6,4,7,5,2,3,0,0],"hi":[4,5,6,7],"last":"2026-02-09","last_qty":55,"now":8900.0,"reg":8900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mf63c86a8af"},{"id":"m3bf4c292b9","a":"600011","n":"Футболка реглан 3 полосы KIT (Белый)","sn":"","why":"","tab":"spring","q":7,"st":{"m":5,"c":0,"a":2,"w":0},"sizes":"M L×3 XL×3","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,4,2,1,3,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":15,"now":8900.0,"reg":8900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m3bf4c292b9"},{"id":"m8a660bf288","a":"600146","n":"Худи зип карманы кенгуру шнурки KIT (Синий)","sn":"","why":"","tab":"spring","q":6,"st":{"m":2,"c":3,"a":1,"w":0},"sizes":"M×2 L×2 XL×2","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,1],"hi":[2,3,4],"last":"2026-09-14","last_qty":7,"now":13900.0,"reg":13900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m8a660bf288"},{"id":"m6eae27bd3c","a":"ZZ25002","n":"Куртка-ветровка с капюшоном и кантами (ZZ25002) (Чёрный)","sn":"","why":"","tab":"spring","q":6,"st":{"m":0,"c":4,"a":2,"w":0},"sizes":"M×2 L×3 XL","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,2,14,7,2,2,0,0,4,5,0,1],"hi":[2,3,4],"last":"2026-09-01","last_qty":18,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m6eae27bd3c"},{"id":"mf32b4c1c16","a":"CNFTW","n":"Футболка вош (wash) [CNFTW] (Тёмно-серый)","sn":"","why":"","tab":"spring","q":6,"st":{"m":1,"c":3,"a":2,"w":0},"sizes":"3XL×4 4XL×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,1,10,10,5,3,7,3,7,1,1,0],"hi":[4,5,6,7],"last":"2026-02-09","last_qty":80,"now":10900.0,"reg":10900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mf32b4c1c16"},{"id":"meeb6270755","a":"600200","n":"Худи глухое база карман кенгуру KIT (Тёмно-серый)","sn":"","why":"","tab":"spring","q":5,"st":{"m":3,"c":2,"a":0,"w":0},"sizes":"L×2 XL×2 2XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,2,0],"hi":[2,3,4],"last":"2026-11-06","last_qty":9,"now":11900.0,"reg":11900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"meeb6270755"},{"id":"mf2b9d3c584","a":"600143","n":"Брюки прямые трикотаж шнурок KIT (Чёрный)","sn":"","why":"","tab":"spring","q":5,"st":{"m":3,"c":0,"a":2,"w":0},"sizes":"M×2 L×2 XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,0,0],"hi":[2,3,4],"last":"2026-09-14","last_qty":8,"now":9900.0,"reg":9900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mf2b9d3c584"},{"id":"m9bc01f2259","a":"CNFTZH","n":"Худи на молнии [CNFTZH] (Серый)","sn":"","why":"","tab":"spring","q":5,"st":{"m":3,"c":0,"a":0,"w":2},"sizes":"M L XL 2XL×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,7,7,3,1,1,3,1,0,0,0],"hi":[2,3,4],"last":"2026-02-09","last_qty":30,"now":16900.0,"reg":16900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m9bc01f2259"},{"id":"m54c331fcf6","a":"600162","n":"Бомбер оранжевый подклад карман на рукаве KIT (Хаки)","sn":"","why":"","tab":"spring","q":5,"st":{"m":3,"c":2,"a":0,"w":0},"sizes":"M×3 L×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":6,"now":29900.0,"reg":29900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m54c331fcf6"},{"id":"me0d188720b","a":"600064","n":"Футболка ЧЕРНЫЕ ПСЫ оверсайз KIT (Серый меланж)","sn":"","why":"","tab":"spring","q":5,"st":{"m":3,"c":2,"a":0,"w":0},"sizes":"Р2×3 Р3 OneSize","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":5,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"me0d188720b"},{"id":"m48290a4ca2","a":"600043","n":"Ветровка reversible 3 полосы KIT (Белый-Синий)","sn":"","why":"","tab":"spring","q":5,"st":{"m":3,"c":0,"a":2,"w":0},"sizes":"L XL×2 2XL×2","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,4,3,7,0,0],"hi":[2,3,4],"last":"2026-09-01","last_qty":24,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m48290a4ca2"},{"id":"m0750445fb7","a":"CNFTW","n":"Футболка вош (wash) [CNFTW] (Хаки)","sn":"","why":"","tab":"spring","q":5,"st":{"m":2,"c":2,"a":0,"w":1},"sizes":"L XL 2XL 3XL×2","p7":1,"p14":1,"p30":1,"g30":0,"s30":{"m":0,"c":1,"a":0},"mon":[0,0,1,1,2,4,0,3,2,1,2,1],"hi":[4,5,6,7],"last":"2026-02-09","last_qty":32,"now":10900.0,"reg":10900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m0750445fb7"},{"id":"meb5e6f8b8d","a":"600173","n":"Свитшот полузип полосы по рукавам KIT (Серый меланж)","sn":"","why":"","tab":"spring","q":5,"st":{"m":4,"c":1,"a":0,"w":0},"sizes":"L×3 XL×2","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,0,0],"hi":[2,3,4],"last":"2026-10-07","last_qty":6,"now":12900.0,"reg":12900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"meb5e6f8b8d"},{"id":"mb0a75f516a","a":"600165","n":"Джоггеры adidas крупное лого низ на резинке KIT (Чёрный)","sn":"","why":"","tab":"spring","q":4,"st":{"m":4,"c":0,"a":0,"w":0},"sizes":"M×2 L×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,6,0,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":12,"now":17900.0,"reg":17900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mb0a75f516a"},{"id":"ma5ea3a3cc0","a":"600154","n":"Бомбер оранжевый подклад карман на рукаве KIT (Чёрный)","sn":"","why":"","tab":"spring","q":4,"st":{"m":3,"c":1,"a":0,"w":0},"sizes":"M×3 L","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,4,0,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":8,"now":29900.0,"reg":29900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"ma5ea3a3cc0"},{"id":"m959e75b3e8","a":"600163","n":"Ветровка adidas широкие полосы на плечах KIT (Чёрный-Белый-Коричневый)","sn":"","why":"","tab":"spring","q":4,"st":{"m":2,"c":2,"a":0,"w":0},"sizes":"M×3 L","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,1,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":6,"now":23900.0,"reg":23900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m959e75b3e8"},{"id":"m79d52a5d1f","a":"600068","n":"Футболка принт тон-в-тон KIT (Тёмно-синий)","sn":"","why":"","tab":"spring","q":4,"st":{"m":3,"c":1,"a":0,"w":0},"sizes":"Р2×3 Р3","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":0,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,0,1],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":5,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m79d52a5d1f"},{"id":"mccd946dbfe","a":"600108","n":"Футболка принт иероглифы спина KIT (Белый)","sn":"","why":"","tab":"spring","q":4,"st":{"m":2,"c":2,"a":0,"w":0},"sizes":"Р2×2 Р3×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,0,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":5,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mccd946dbfe"},{"id":"m5aa5694f78","a":"600041","n":"Ветровка reversible 3 полосы KIT (Чёрный-Белый)","sn":"","why":"","tab":"spring","q":4,"st":{"m":1,"c":0,"a":3,"w":0},"sizes":"L XL 2XL 3XL","p7":1,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,4,10,3,1,1],"hi":[2,3,4],"last":"2026-09-01","last_qty":24,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m5aa5694f78"},{"id":"m0fbb360984","a":"600052","n":"Футболка реглан 3 полосы KIT (Синий)","sn":"","why":"","tab":"spring","q":4,"st":{"m":0,"c":4,"a":0,"w":0},"sizes":"L×4","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,1,0,0,0,0],"hi":[4,5,6,7],"last":"2026-08-06","last_qty":9,"now":8900.0,"reg":8900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m0fbb360984"},{"id":"mec2b5e9a1c","a":"ZZ25002","n":"Куртка-ветровка с капюшоном и кантами (ZZ25002) (Серый)","sn":"","why":"","tab":"tail","q":3,"st":{"m":2,"c":0,"a":1,"w":0},"sizes":"M L×2","p7":1,"p14":1,"p30":2,"g30":0,"s30":{"m":2,"c":0,"a":0},"mon":[0,0,0,3,3,1,2,1,5,1,0,2],"hi":[2,3,4],"last":"2026-09-01","last_qty":11,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mec2b5e9a1c"},{"id":"m71ba176379","a":"600125","n":"Бомбер утеплённый кнопки 3 полосы KIT (Кремовый)","sn":"","why":"","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"XL×2 2XL","p7":1,"p14":1,"p30":2,"g30":1,"s30":{"m":2,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,2,2,1],"hi":[2,3,4],"last":"2026-11-06","last_qty":9,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m71ba176379"},{"id":"mf30e9cc142","a":"600129","n":"Бомбер утеплённый кнопки 3 полосы KIT (Чёрный)","sn":"","why":"","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"L XL×2","p7":2,"p14":2,"p30":4,"g30":0,"s30":{"m":4,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,2,1,5,3],"hi":[2,3,4],"last":"2026-11-06","last_qty":9,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mf30e9cc142"},{"id":"m773459c65e","a":"ZZJC6234","n":"Брюки Adidas джинсовые с 3 полосами (ZZJC6234) (Синий)","sn":"","why":"","tab":"tail","q":3,"st":{"m":1,"c":2,"a":0,"w":0},"sizes":"L XL×2","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,2,6,0,0,0,1,1,4,0,0,0],"hi":[2,3,4],"last":"2026-09-01","last_qty":10,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m773459c65e"},{"id":"mcb97053105","a":"600155","n":"Ветровка Nike широкая вставка подклад-сетка KIT (Чёрный-Светло-жёлтый)","sn":"","why":"","tab":"tail","q":3,"st":{"m":2,"c":1,"a":0,"w":0},"sizes":"M×2 L","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":6,"now":23900.0,"reg":23900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mcb97053105"},{"id":"me868ac9a23","a":"600157","n":"Олимпийка adidas 3 полосы карманы на молнии KIT (Чёрный)","sn":"","why":"","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"M L×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,3,0,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":6,"now":23900.0,"reg":23900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"me868ac9a23"},{"id":"m15f7f31271","a":"600175","n":"Худи глухое варёный эффект KIT (Коричневый)","sn":"","why":"","tab":"tail","q":3,"st":{"m":1,"c":2,"a":0,"w":0},"sizes":"L×2 2XL","p7":0,"p14":0,"p30":2,"g30":0,"s30":{"m":2,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,2,1],"hi":[2,3,4],"last":"2026-10-07","last_qty":8,"now":17900.0,"reg":17900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m15f7f31271"},{"id":"m6f68195175","a":"ZZKC2842","n":"Брюки Adidas с 3 полосами (ZZKC2842) (Чёрный)","sn":"","why":"","tab":"tail","q":3,"st":{"m":2,"c":1,"a":0,"w":0},"sizes":"S M L","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,5,6,0,0,1,0,0,7,0,0,0],"hi":[2,3,4],"last":"2026-09-01","last_qty":10,"now":16900.0,"reg":16900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m6f68195175"},{"id":"m7a86f1a35f","a":"600138","n":"Ветровка стойка изогнутый кант KIT (Серый)","sn":"","why":"","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"L XL 2XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,2,0,0],"hi":[2,3,4],"last":"2026-09-14","last_qty":6,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m7a86f1a35f"},{"id":"m35a8ce54c4","a":"600051","n":"Футболка реглан 3 полосы KIT (Чёрный)","sn":"","why":"","tab":"tail","q":3,"st":{"m":0,"c":0,"a":3,"w":0},"sizes":"M L XL","p7":0,"p14":0,"p30":0,"g30":2,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,3,3,0,0,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":15,"now":8900.0,"reg":8900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m35a8ce54c4"},{"id":"mbda350abfe","a":"600113","n":"Футболка круглый ворот свободный крой KIT (Белый)","sn":"","why":"","tab":"tail","q":3,"st":{"m":3,"c":0,"a":0,"w":0},"sizes":"L XL 2XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,1,1,0],"hi":[4,5,6,7],"last":"2026-09-14","last_qty":6,"now":5900.0,"reg":5900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mbda350abfe"},{"id":"mb0903d6aee","a":"600142","n":"Лонгслив круглый ворот прямой крой KIT (Чёрный)","sn":"","why":"","tab":"tail","q":3,"st":{"m":1,"c":1,"a":1,"w":0},"sizes":"L×3","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,1,1,0],"hi":[2,3,4],"last":"2026-09-14","last_qty":7,"now":6900.0,"reg":6900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mb0903d6aee"},{"id":"m8db96a067d","a":"ZZJC6233","n":"Куртка джинсовая на молнии с 3 полосками (ZZJC6233) (Синий)","sn":"","why":"","tab":"tail","q":2,"st":{"m":1,"c":1,"a":0,"w":0},"sizes":"L XL","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,2,5,2,1,0,0,0,6,0,1,0],"hi":[2,3,4],"last":"2026-09-01","last_qty":10,"now":28900.0,"reg":28900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m8db96a067d"},{"id":"m4f4d199338","a":"ZZJC6718","n":"Брюки Adidas джинсовые с 3 полосами (ZZJC6718) (Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":0,"c":2,"a":0,"w":0},"sizes":"M XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,1,2,3,1,0,0,1,3,3,2,0],"hi":[2,3,4],"last":"2026-09-01","last_qty":10,"now":24900.0,"reg":24900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m4f4d199338"},{"id":"m9bcb7dfd4f","a":"600156","n":"Ветровка Nike широкая вставка подклад-сетка KIT (Светло-жёлтый-Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":2,"c":0,"a":0,"w":0},"sizes":"M×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,2,0,0],"hi":[2,3,4],"last":"2026-09-17","last_qty":6,"now":23900.0,"reg":23900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m9bcb7dfd4f"},{"id":"m5bd6d2a4e4","a":"400498","n":"Футболка Game Over Black Logo White M","sn":"","why":"","tab":"tail","q":2,"st":{"m":1,"c":1,"a":0,"w":0},"sizes":"XL 2XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[1,0,0,1,2,1,0,1,0,0,0,0],"hi":[4,5,6,7],"last":"2025-10-21","last_qty":30,"now":9900.0,"reg":9900.0,"cur_pct":0,"next":0,"rec":0,"low":[60],"ph":"m5bd6d2a4e4"},{"id":"m92b8cccc93","a":"ZZKC2842","n":"Брюки Adidas с 3 полосами (ZZKC2842) (Бежевый)","sn":"","why":"","tab":"tail","q":2,"st":{"m":1,"c":1,"a":0,"w":0},"sizes":"S×2","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,2,4,3,1,1,0,0,4,0,0,1],"hi":[2,3,4],"last":"2026-09-01","last_qty":10,"now":16900.0,"reg":16900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m92b8cccc93"},{"id":"m2806531d91","a":"600048","n":"Ветровка капюшон подклад-сетка KIT (Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":0,"c":1,"a":1,"w":0},"sizes":"M XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,2,4,2,0,0],"hi":[2,3,4],"last":"2026-09-14","last_qty":10,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m2806531d91"},{"id":"mfdbc4840ea","a":"600139","n":"Ветровка стойка изогнутый кант KIT (Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":0,"c":0,"a":2,"w":0},"sizes":"L 2XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,4,0,0,0],"hi":[2,3,4],"last":"2026-09-14","last_qty":9,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"mfdbc4840ea"},{"id":"m1b2b52765a","a":"600040","n":"Ветровка reversible 3 полосы KIT (Голубой-Коричневый)","sn":"","why":"","tab":"tail","q":2,"st":{"m":2,"c":0,"a":0,"w":0},"sizes":"M L","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,2,0,0,0,0],"hi":[2,3,4],"last":"2026-08-06","last_qty":6,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m1b2b52765a"},{"id":"m72f54c145d","a":"600144","n":"Худи зип карманы кенгуру шнурки KIT (Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":0,"c":0,"a":2,"w":0},"sizes":"M XL","p7":1,"p14":1,"p30":1,"g30":3,"s30":{"m":0,"c":1,"a":0},"mon":[0,0,0,0,0,0,0,0,1,0,2,1],"hi":[2,3,4],"last":"2026-09-14","last_qty":10,"now":13900.0,"reg":13900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m72f54c145d"},{"id":"m363062bcdb","a":"600055","n":"Футболка реглан 3 полосы KIT (Молочный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":2,"c":0,"a":0,"w":0},"sizes":"M XL","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,3,0,0,0,0],"hi":[4,5,6,7],"last":"2026-08-06","last_qty":9,"now":8900.0,"reg":8900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m363062bcdb"},{"id":"m7d175a06e2","a":"600114","n":"Футболка круглый ворот свободный крой KIT (Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":1,"c":1,"a":0,"w":0},"sizes":"2XL×2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,2,0],"hi":[4,5,6,7],"last":"2026-09-14","last_qty":6,"now":5900.0,"reg":5900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m7d175a06e2"},{"id":"m1a86733aaf","a":"600140","n":"Футболка базовая прямой крой KIT (Белый)","sn":"","why":"","tab":"tail","q":2,"st":{"m":0,"c":0,"a":2,"w":0},"sizes":"M L","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,8,3,0,1],"hi":[4,5,6,7],"last":"2026-09-14","last_qty":20,"now":5500.0,"reg":5500.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m1a86733aaf"},{"id":"m68190da7d6","a":"600141","n":"Футболка базовая прямой крой KIT (Чёрный)","sn":"","why":"","tab":"tail","q":2,"st":{"m":0,"c":0,"a":2,"w":0},"sizes":"S L","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,6,5,1,1],"hi":[4,5,6,7],"last":"2026-09-14","last_qty":20,"now":5500.0,"reg":5500.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m68190da7d6"},{"id":"m7654bffc26","a":"100994","n":"Бомбер Blank Beige Т","sn":"","why":"","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"S","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"hi":[2,3,4],"last":null,"last_qty":0,"now":10470.0,"reg":10470.0,"cur_pct":0,"next":0,"rec":0,"low":[10,15,20,30,40,50,60],"ph":"m7654bffc26"},{"id":"m8363d16cab","a":"400122","n":"Трико Nike Black Т","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"M","p7":0,"p14":1,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[1,0,2,0,0,0,0,1,2,1,0,1],"hi":[2,3,4],"last":"2024-07-26","last_qty":72,"now":13900.0,"reg":13900.0,"cur_pct":0,"next":0,"rec":0,"low":[60],"ph":"m8363d16cab"},{"id":"m9be29da3f2","a":"600044","n":"Олимпийка track 3 полосы стойка KIT (Голубой)","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"L","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,4,0,0,0,0],"hi":[2,3,4],"last":"2026-08-06","last_qty":6,"now":19900.0,"reg":19900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m9be29da3f2"},{"id":"m13195f3148","a":"600074","n":"Футболка принт иероглифы спина KIT (Тёмно-синий)","sn":"","why":"","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"Р3","p7":0,"p14":0,"p30":1,"g30":0,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,3,1,0,1],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":5,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m13195f3148"},{"id":"m9a1e8e97ef","a":"600070","n":"Футболка принт цифра 1 KIT (Тёмно-синий)","sn":"","why":"","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"Р2","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,1,1,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":5,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m9a1e8e97ef"},{"id":"m8d0991d818","a":"600109","n":"Футболка принт ИΣИ KIT (Белый)","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"Р3","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,1,2,0,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":5,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m8d0991d818"},{"id":"m6e3b1ad884","a":"600069","n":"Футболка принт ФАК АДИДАС / АДИ НАХУЙ KIT (Тёмно-синий)","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"OneSize","p7":0,"p14":0,"p30":1,"g30":1,"s30":{"m":1,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,1,1,2,2,0],"hi":[4,5,6,7],"last":"2026-09-01","last_qty":7,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m6e3b1ad884"},{"id":"m8d93e869b3","a":"600078","n":"Футболка ЧЕРНЫЕ ПСЫ тон-в-тон KIT (Тёмно-синий)","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"OneSize","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,0,0,0,0,0],"hi":[4,5,6,7],"last":"2026-08-17","last_qty":1,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m8d93e869b3"},{"id":"m5b088a5c6e","a":"600049","n":"Ветровка капюшон подклад-сетка KIT (Бордовый)","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"M","p7":0,"p14":0,"p30":0,"g30":0,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,4,2,2,0,0],"hi":[2,3,4],"last":"2026-09-14","last_qty":7,"now":15900.0,"reg":15900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m5b088a5c6e"},{"id":"m783b0d4f21","a":"600057","n":"Свитшот базовый KIT (Чёрный)","sn":"","why":"","tab":"tail","q":1,"st":{"m":1,"c":0,"a":0,"w":0},"sizes":"XL","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,0,0,0,0,0,2,0,1,2,0],"hi":[2,3,4],"last":"2026-10-07","last_qty":6,"now":8900.0,"reg":8900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m783b0d4f21"},{"id":"m4eb51e3a57","a":"GYL07","n":"Футболка вош оверсайз (GYL07) (Бежевый)","sn":"","why":"","tab":"tail","q":1,"st":{"m":0,"c":1,"a":0,"w":0},"sizes":"OneSize","p7":0,"p14":0,"p30":0,"g30":1,"s30":{"m":0,"c":0,"a":0},"mon":[0,0,1,2,0,1,0,0,0,0,0,0],"hi":[4,5,6,7],"last":"2026-02-12","last_qty":10,"now":7900.0,"reg":7900.0,"cur_pct":0,"next":0,"rec":0,"low":[],"ph":"m4eb51e3a57"}],"steps":[0,10,15,20,30,40,50,60],"fingerprint":"eb6a412be2836b8a551bfbe5624244ee2b3f3a925f020a5acdd09b7f328dc781"}, CONFIG={"url":"https://pfnmrjbnvczymflvuvsc.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmbm1yamJudmN6eW1mbHZ1dnNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5MjIwNTIsImV4cCI6MjA4ODQ5ODA1Mn0.g91-jKE6_pmi8eI_f_IwMe1hs0DPMk1icafqqOYiKdY","progress_id":"MARKDOWN-CLOTHES-2026-12-24","photos":"clothes-review-2026-12-24-photos.json"};
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const n0 = v => Math.round(v).toLocaleString('ru-RU');
+  const pl = (n, a, b, c) => (n % 100 >= 11 && n % 100 <= 14 ? c : n % 10 === 1 ? a : [2,3,4].includes(n % 10) ? b : c);
+  const pairs = n => n0(n) + ' шт';
+  const rc = v => String(v).replace('.', ',');
+  const models = n => n0(n) + ' ' + pl(n, 'модель', 'модели', 'моделей');
+  const fmtd = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '—';
+  const days = n => n0(n) + ' дн.';
+  const items = PACKAGE.items, ids = new Set(items.map(i => i.id)), byId = Object.fromEntries(items.map(i => [i.id, i]));
+  const STEPS = PACKAGE.steps;
+  const cnt = t => items.filter(i => i.tab === t), qs = t => cnt(t).reduce((a, i) => a + i.q, 0);
+  const TABS = [
+    {id: 'sum', title: 'Сводка', short: 'сводка', note: []},
+    {id: 'warm', title: 'Тёплые', short: 'тёплые', note: [
+      '<b>Здесь решение нужно сейчас: сезон тёплых вещей короткий.</b> Предлагаю скидку на 3 модели, 15 шт: пуховик Nocta и две куртки Adidas, они почти не идут. Остальные тёплые продаются по полной цене и до конца февраля должны уйти сами.']},
+    {id: 'sell', title: 'Продаются', short: 'продаются', note: [
+      '<b>Продаются без скидки.</b> Больше всего здесь джинсов KIT. Предлагаю оставить цену.']},
+    {id: 'spring', title: 'Подождать', short: 'подождать', note: [
+      '<b>Футболки, ветровки и другие вещи, которые сейчас почти стоят.</b> Прошлой зимой скидка на такую одежду продаж не прибавляла, а весной ускоряла почти вдвое. В этот раз первая неделя вышла лучше: похожие вещи со скидкой от 17 декабря продали 32 шт против 18 неделей раньше. Предлагаю пока подождать и посмотреть ещё раз около 10 января. Если хотите поставить скидку сейчас, нажмите процент.']},
+    {id: 'tail', title: '1–3 штуки', short: '1–3 шт', note: [
+      '<b>Остались последние одна, две или три штуки.</b> Предлагаю оставить цену: переклеивать ради них нет смысла.']},
+  ];
+  const DECIDE = ['warm', 'sell', 'spring', 'tail'];
+  const FILTERS = [['all', 'Все'], ['open', 'Не решено'], ['diff', 'Не как предложено']];
+  const storageKey = 'markdown-plan-v1:' + CONFIG.progress_id + ':' + PACKAGE.fingerprint;
+  let chosen = {}, pending = {}, ready = false, working = false, blocked = false, PHOTOS = {};
+  let tab = TABS[0].id, filter = Object.fromEntries(TABS.map(t => [t.id, 'all']));
+  const okVal = v => v === null || STEPS.includes(v);
+  try {
+    const cached = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    for (const [id, v] of Object.entries(cached.chosen || {})) if (ids.has(id) && STEPS.includes(v)) chosen[id] = v;
+    for (const [id, v] of Object.entries(cached.pending || {})) if (ids.has(id) && okVal(v?.value)) pending[id] = v;
+    if (cached.tab && TABS.some(t => t.id === cached.tab)) tab = cached.tab;
+  } catch (_) {}
+  const value = id => id in pending ? pending[id].value : (id in chosen ? chosen[id] : null);
+  function persist() { try {localStorage.setItem(storageKey, JSON.stringify({chosen, pending, tab}));} catch (_) {} }
+  function status(message, error = false) {
+    $('sync').textContent = message; $('sync').classList.toggle('error', error);
+    $('retry').hidden = !error || blocked;
+  }
+  const priceAt = (item, p) => Math.round(item.reg * (100 - p) / 100 / 10) * 10;
+  const passes = item => {
+    const f = filter[item.tab], v = value(item.id);
+    return f === 'all' || (f === 'open' && v === null) || (f === 'diff' && v !== null && v !== item.rec);
+  };
+  function resultHtml(item) {
+    const v = value(item.id), p = v === null ? item.rec : v;
+    const label = v === null ? 'Предложение' : 'Выбрано';
+    if (p === 0 || p === item.cur_pct) {
+      const keep = item.cur_pct ? `цена остаётся <b>${n0(item.now)} ₸</b> (уже −${item.cur_pct}%)` : `цена остаётся <b>${n0(item.reg)} ₸</b>`;
+      return `${label}: не трогать, ${keep}`;
+    }
+    const np = priceAt(item, p);
+    let s = `${label}: −${p}% от обычной цены → <b>${n0(np)} ₸</b>`;
+    if (item.low.includes(p)) s += ' · <span class="bad">ниже закупа</span>';
+    if (p < item.cur_pct) s += ' · <span class="bad">это повышение: сейчас уже −' + item.cur_pct + '%</span>';
+    return s;
+  }
+  function draw() {
+    let visible = 0;
+    const sums = {};
+    for (const item of items) {
+      const v = value(item.id), card = $('card-' + item.id);
+      card.classList.toggle('done', v !== null);
+      card.querySelectorAll('.step').forEach(b => {const p = +b.dataset.p; b.setAttribute('aria-pressed', String(v === p)); b.disabled = !ready || blocked;});
+      card.querySelector('.result').innerHTML = resultHtml(item);
+      const show = item.tab === tab && passes(item);
+      card.hidden = !show; visible += Number(show);
+      const s = sums[item.tab] || (sums[item.tab] = {d: 0, n: 0}); s.n++; if (v !== null) s.d++;
+    }
+    $('picked').textContent = 'Отмечено: ' + TABS.filter(t => DECIDE.includes(t.id)).map(t => `${t.short} ${sums[t.id]?.d || 0} из ${sums[t.id]?.n || 0}`).join(' · ');
+    $('shown').textContent = 'Показано: ' + models(visible);
+    const isSum = tab === 'sum';
+    $('summary').hidden = !isSum; $('note').hidden = isSum; $('filters').hidden = isSum; $('bulk').hidden = isSum;
+    $('empty').hidden = isSum || !!visible;
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    const t = TABS.find(x => x.id === tab);
+    $('note').innerHTML = t.note.map(p => `<p>${p}</p>`).join('') + '<p>Пунктиром обведено моё предложение. Нажмите нужный процент, выбор сохраняется сразу и виден на других устройствах. Скидка считается от обычной цены. Сама страница цены в МойСкладе не меняет.</p>';
+    $('filters').innerHTML = FILTERS.map(f => `<button class="chip" data-f="${f[0]}" aria-pressed="${filter[tab] === f[0]}">${esc(f[1])}</button>`).join('');
+    $('accept').disabled = !ready || blocked;
+  }
+  async function request(method, query, body) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 18000);
+    try {
+      const r = await fetch(CONFIG.url + '/rest/v1/orders?' + new URLSearchParams(query), {
+        method, headers: {apikey: CONFIG.key, Authorization: 'Bearer ' + CONFIG.key, 'Content-Type': 'application/json', Prefer: 'return=representation'},
+        body: body === undefined ? undefined : JSON.stringify(body), signal: ctrl.signal, cache: 'no-store'});
+      if (!r.ok) throw new Error('Не удалось связаться с общим списком');
+      return await r.json();
+    } finally {clearTimeout(timer);}
+  }
+  function validate(row) {
+    if (!row || row.id !== CONFIG.progress_id || row.status !== 'draft' || row.meta?.kind !== 'markdown_plan_v1' || row.meta?.fingerprint !== PACKAGE.fingerprint) {
+      blocked = true; throw new Error('Список обновился. Нужна актуальная ссылка.');
+    }
+    const c = row.meta.choices || {};
+    if (Array.isArray(c) || typeof c !== 'object' || Object.values(c).some(v => !STEPS.includes(v))) {blocked = true; throw new Error('Не удалось прочитать выбор. Сохранение остановлено.');}
+    return row;
+  }
+  async function read() {
+    const rows = await request('GET', {id: 'eq.' + CONFIG.progress_id, select: 'id,status,meta,updated_at'});
+    if (rows.length !== 1) throw new Error('Общий список пока недоступен');
+    return validate(rows[0]);
+  }
+  function accept(row) {chosen = {...row.meta.choices}; ready = true; persist(); draw();}
+  async function sync() {
+    if (working || blocked) return;
+    working = true;
+    try {
+      let row = await read(); accept(row);
+      for (let attempt = 0; Object.keys(pending).length && attempt < 5; attempt++) {
+        status('Сохраняем…');
+        const sent = JSON.parse(JSON.stringify(pending)), c = {...row.meta.choices};
+        for (const [id, edit] of Object.entries(sent)) { if (edit.value === null) delete c[id]; else c[id] = edit.value; }
+        const updated = new Date(Math.max(Date.now(), Date.parse(row.updated_at) + 1)).toISOString();
+        const result = await request('PATCH', {id: 'eq.' + CONFIG.progress_id, status: 'eq.draft', updated_at: 'eq.' + row.updated_at},
+          {meta: {...row.meta, choices: c}, updated_at: updated});
+        if (!result.length) {row = await read(); accept(row); continue;}
+        validate(result[0]);
+        row = await read();
+        for (const [id, edit] of Object.entries(sent)) {
+          const got = id in row.meta.choices ? row.meta.choices[id] : null;
+          if (got === edit.value && JSON.stringify(pending[id]) === JSON.stringify(edit)) delete pending[id];
+        }
+        accept(row);
+      }
+      if (Object.keys(pending).length) throw new Error('Есть несохранённый выбор');
+      status('Выбор сохранён');
+    } catch (error) {
+      persist();
+      status(blocked ? error.message : Object.keys(pending).length ? 'Не сохранено · копия на устройстве' : 'Не удалось загрузить выбор', true);
+      draw();
+    } finally {working = false;}
+  }
+  function set(id, v) {
+    if (!ids.has(id) || !ready || blocked) return;
+    pending[id] = {value: v};
+  }
+  const tag = t => `<span class="tag ${t[0]}">${esc(t[1])}</span>`;
+  const SN = {m: 'Москва', c: 'ЦУМ', a: 'Аружан', w: 'склад'};
+  function tagsOf(i) {
+    const t = [];
+    if (i.cur_pct) t.push(['bad', 'уже −' + i.cur_pct + '%']); else t.push(['', 'полная цена']);
+    if (i.rec) t.push(['warn', 'предлагаю −' + i.rec + '%']);
+    t.push(['', '16.12 вы оставили цену']);
+    return t.map(tag).join('');
+  }
+  const MON = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+  function chart(i) {
+    const mx = Math.max(1, ...i.mon);
+    return `<div class="chart"><div class="cap">Продано по месяцам 2026 года (без подарков, декабрь по 23.12)</div><div class="bars">${i.mon.map((v, k) => `<div class="bar${i.hi.includes(k) ? ' sp' : ''}"><em>${v || ''}</em><i style="height:${Math.round(100 * v / mx)}%"></i></div>`).join('')}</div><div class="mon">${MON.map(m => `<span>${m}</span>`).join('')}</div></div>`;
+  }
+  function card(i) {
+    const line = o => ['m', 'c', 'a', 'w'].filter(k => o[k]).map(k => SN[k] + ' ' + o[k]).join(', ');
+    const price = i.cur_pct ? `<b>${n0(i.now)} ₸</b> (обычная ${n0(i.reg)}, уже −${i.cur_pct}%)` : `<b>${n0(i.now)} ₸</b>`;
+    const steps = STEPS.map(p => `<button class="step${p === i.rec ? ' rec' : ''}${i.low.includes(p) ? ' low' : ''}" data-id="${esc(i.id)}" data-p="${p}" aria-pressed="false">${p ? '−' + p + '%' : 'Не трогать'}</button>`).join('');
+    return `<article class="card" id="card-${esc(i.id)}" hidden>
+      <button class="ph none" data-photo="${esc(i.id)}" aria-label="Увеличить фото"><img data-a="${esc(i.ph)}" alt="" loading="lazy"></button>
+      <div><div class="t">${esc(i.n)}</div><div class="a"><span>арт. ${esc(i.a)}</span></div><div class="tags">${tagsOf(i)}</div></div>
+      <div class="facts">
+        <div>Остаток <b>${pairs(i.q)}</b><br>${esc(line(i.st))}</div>
+        <div>Размеры<br><b>${esc(i.sizes)}</b></div>
+        <div>Продано: 7 дн <b>${i.p7}</b> · 14 дн <b>${i.p14}</b> · 30 дн <b>${i.p30}</b>${i.g30 ? `<br>Подарком за 30 дн <b>${i.g30}</b>` : ''}</div>
+        <div>Кто продал за 30 дн<br><b>${esc(line(i.s30) || 'никто')}</b></div>
+        <div>Цена сейчас ${price}</div>
+        <div>${i.last ? `Последний приход <b>${fmtd(i.last)}</b>, ${pairs(i.last_qty)}` : 'Прихода в базе нет'}</div>
+      </div>
+      ${chart(i)}
+      ${i.why ? `<div class="why">${esc(i.why)}</div>` : ''}
+      <div class="pick"><div class="steps">${steps}</div><div class="result"></div></div>
+    </article>`;
+  }
+  function summary() {
+    const kpi = (b, s) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`, all = items.reduce((a, i) => a + i.q, 0);
+    const rec = items.filter(i => i.rec), rq = rec.reduce((a, i) => a + i.q, 0);
+    $('summary').innerHTML = `<h2>Коротко</h2><ol class="pts">
+      <li><b>Ваши скидки от 16.12 уже стоят.</b> В ночь на 17 декабря поставили все: 202 модели. Здесь только то, что осталось по полной цене, и 16.12 вы решили эти цены не менять. Если решение прежнее, можно ничего не нажимать.</li>
+      <li><b>Предлагаю добавить скидку на ${models(rec.length)}, ${pairs(rq)}.</b> Это тёплые вещи, которые почти не идут, а сезон кончается: ${rec.map(i => esc(i.sn) + ' −' + i.rec + '%').join(', ')}.</li>
+      <li><b>Продающееся не трогать:</b> ${models(cnt('sell').length)}, ${pairs(qs('sell'))}, в основном джинсы KIT.</li>
+      <li><b>С футболками, ветровками и другими стоящими вещами подождать:</b> ${models(cnt('spring').length)}, ${pairs(qs('spring'))}. Около 10 января посмотрим, держится ли эффект скидок, и вернёмся к ним.</li></ol>
+      <div class="kpis">${kpi(pairs(all), 'одежды по полной цене')}${kpi(pairs(1508), 'уже со скидкой')}${kpi(pairs(items.reduce((a, i) => a + i.p7, 0)), 'продано за 7 дней из этого списка')}${kpi(pairs(items.reduce((a, i) => a + i.p30, 0)), 'продано за 30 дней из этого списка')}</div>
+      <h2>Что дали скидки 17 декабря</h2><ol class="pts">
+      <li><b>Вещи со скидкой: 24 шт за неделю до, 44 шт за неделю после.</b> Одежда без новой скидки за те же недели: 35 и 23 шт. Это всего одна неделя, окончательный вывод делать рано.</li></ol>`;
+  }
+  summary();
+  $('tabs').innerHTML = TABS.map(t => `<button class="tab" role="tab" data-tab="${t.id}">${esc(t.title)} <span>${t.id === 'sum' ? '' : items.filter(i => i.tab === t.id).length}</span></button>`).join('');
+  $('list').innerHTML = items.map(card).join('');
+  $('foot').textContent = 'Остатки и цены МойСклада на 24.12 днём, продажи по 23.12 включительно. Подарки акции в продажи не входят. Каждый цвет считается отдельной моделью. Перед сменой цен остатки пересчитаем заново.';
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('.step');
+    if (b) {
+      const id = b.dataset.id, p = +b.dataset.p;
+      set(id, value(id) === p ? null : p); persist(); draw(); status('Сохраняем…'); sync(); return;
+    }
+    const a = e.target.closest('[data-photo]')?.dataset.photo; const ph = a && byId[a]?.ph; if (!ph || !PHOTOS[ph]) return;
+    $('large-photo').src = 'data:image/jpeg;base64,' + PHOTOS[ph]; $('photo-label').textContent = byId[a]?.n + ' · арт. ' + (byId[a]?.a || '—'); $('photo-dialog').showModal();
+  });
+  $('close-photo').onclick = () => $('photo-dialog').close();
+  $('photo-dialog').onclick = e => {if (e.target === $('photo-dialog')) $('photo-dialog').close();};
+  $('tabs').addEventListener('click', e => {const t = e.target.closest('[data-tab]')?.dataset.tab; if (!t) return; tab = t; persist(); draw(); window.scrollTo({top: 0});});
+  $('filters').addEventListener('click', e => {const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; filter[tab] = f; draw();});
+  $('accept').onclick = () => {for (const i of items) if (i.tab === tab && passes(i) && value(i.id) === null) set(i.id, i.rec); persist(); draw(); status('Сохраняем…'); sync();};
+  $('retry').onclick = sync;
+  window.addEventListener('online', sync);
+  window.addEventListener('beforeunload', e => {if (Object.keys(pending).length) {e.preventDefault(); e.returnValue = '';}});
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) sync();});
+  setInterval(() => {if (!document.hidden) sync();}, 20000);
+  draw(); sync();
+  fetch(CONFIG.photos, {cache: 'force-cache'}).then(r => r.ok ? r.json() : {}).then(p => {
+    PHOTOS = p;
+    document.querySelectorAll('img[data-a]').forEach(img => {const b = p[img.dataset.a]; if (b) {img.src = 'data:image/jpeg;base64,' + b; img.parentElement.classList.remove('none');}});
+  }).catch(() => {});
+})();
+</script></body></html>
